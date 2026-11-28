@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#17305a">
+  <meta name="description" content="IPD Clinical Decision Support - Generator Otomatis Dx, PDx & PTx Ilmu Penyakit Dalam dengan OCR Foto, PDF & Format WhatsApp">
+  <title>IPD Clinical Decision Support - Generator Dx, PDx & PTx</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & PURE EMBEDDED CSS (100% ZERO EXTERNAL CDN DEPENDENCY)
+       ===================================================================== */
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --wa-green: #22c55e;
+      --wa-green-hover: #16a34a;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-800: #075985;
+      --indigo-50: #eef2ff;
+      --indigo-600: #4f46e5;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.25rem;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--slate-100); }
+    ::-webkit-scrollbar-thumb { background: var(--slate-300); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--slate-400); }
+
+    /* Utility Classes */
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--teal-600), var(--emerald-600));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      user-select: none;
+      min-height: 38px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.22);
+    }
+    .btn-teal:hover { background: var(--teal-700); }
+
+    .btn-teal-soft {
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border-color: var(--teal-200);
+    }
+    .btn-teal-soft:hover { background: var(--teal-100); }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: #fff;
+    }
+    .btn-emerald:hover { background: var(--emerald-700); }
+
+    .btn-wa {
+      background: var(--wa-green);
+      color: #052e16;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.28);
+    }
+    .btn-wa:hover { background: var(--wa-green-hover); color: #fff; }
+
+    .btn-dark {
+      background: var(--slate-800);
+      color: #fff;
+    }
+    .btn-dark:hover { background: var(--slate-900); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-outline:hover { background: var(--slate-100); }
+
+    .btn-danger-soft {
+      background: var(--rose-50);
+      color: var(--rose-600);
+      border-color: var(--rose-200);
+    }
+    .btn-danger-soft:hover { background: var(--rose-100); }
+
+    .select-preset {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.75rem;
+      min-height: 38px;
+      cursor: pointer;
+      max-width: 240px;
+    }
+    .select-preset:focus { outline: 2px solid var(--teal-500); background: #fff; }
+
+    /* Main Grid Layout */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-container {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        padding: 1.5rem 1.25rem 3.5rem;
+      }
+      .right-sticky {
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Card Component */
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-smart {
+      background: linear-gradient(145deg, #ffffff 60%, var(--teal-50) 100%);
+      border-color: var(--teal-200);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+    }
+
+    .step-teal { background: var(--teal-50); color: var(--teal-700); border: 1px solid var(--teal-200); }
+    .step-solid { background: linear-gradient(135deg, var(--teal-600), var(--emerald-600)); color: #fff; }
+    .step-rose { background: var(--rose-50); color: var(--rose-600); border: 1px solid var(--rose-200); }
+    .step-indigo { background: var(--indigo-50); color: var(--indigo-600); }
+    .step-amber { background: var(--amber-50); color: var(--amber-700); }
+    .step-slate { background: var(--slate-100); color: var(--slate-700); }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.975rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .card-desc {
+      margin: 0.1rem 0 0;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    /* Pills & Status Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill-success { background: var(--emerald-100); color: var(--emerald-800); border-color: #a7f3d0; }
+    .pill-danger { background: var(--rose-100); color: var(--rose-700); border-color: var(--rose-200); }
+    .pill-warning { background: var(--amber-100); color: var(--amber-800); border-color: var(--amber-200); }
+    .pill-info { background: var(--sky-100); color: var(--sky-800); border-color: var(--sky-200); }
+    .pill-teal { background: var(--teal-100); color: var(--teal-800); }
+    .pill-slate { background: var(--slate-100); color: var(--slate-600); }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .field-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      display: block;
+    }
+
+    .field-hint {
+      margin: 0.3rem 0 0;
+      font-size: 0.6875rem;
+      color: var(--slate-500);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--slate-900);
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* Checkboxes & Radio Cards */
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-card:hover {
+      border-color: var(--teal-500);
+      background: var(--teal-50);
+    }
+
+    .check-card input[type="checkbox"],
+    .check-card input[type="radio"] {
+      margin-top: 0.18rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal-600);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+
+    .check-sub {
+      font-size: 0.6875rem;
+      color: var(--slate-500);
+      margin-top: 0.1rem;
+    }
+
+    /* Smart Multi-Modal Action Buttons */
+    .smart-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (min-width: 520px) {
+      .smart-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .smart-actions .btn {
+      padding: 0.75rem 0.85rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--slate-900);
+      color: #fff;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-700);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal-500), var(--emerald-500));
+      transition: width 0.2s ease;
+    }
+
+    /* Extraction Preview */
+    .extract-panel {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .media-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Base Therapy Strip */
+    .base-therapy-box {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-200);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .base-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .base-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .mini-check {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-check input { accent-color: var(--teal-600); }
+
+    /* Output Card (Right Column) */
+    .output-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .output-header {
+      background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+      color: #fff;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+    .output-toolbar {
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .tab-group {
+      display: inline-flex;
+      background: var(--slate-200);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--slate-900);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .output-body {
+      padding: 1.15rem 1.25rem;
+      max-height: 55vh;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .output-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--slate-800);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+    }
+    .output-footer {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      padding: 0.9rem 1.15rem;
+    }
+    .manual-row {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+    .chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #fff;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .chip-remove {
+      background: none;
+      border: none;
+      color: var(--rose-600);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* Rule Item */
+    .rule-item {
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 0.75rem;
+    }
+    .rule-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--teal-800);
+    }
+    .rule-sub {
+      margin-top: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--slate-600);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--slate-900);
+      color: #fff;
+      border: 1px solid var(--slate-700);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--slate-800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .camera-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .camera-frame-guide {
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed rgba(52, 211, 153, 0.65);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0.5rem;
+    }
+    .camera-fallback {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+    }
+    .modal-foot {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid var(--slate-800);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .toast-popup {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--slate-900);
+      color: #fff;
+      border: 1px solid var(--slate-700);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast-popup.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style id="elegant-theme">
+:root{
+ --teal-50:#f3f6fb;--teal-100:#e3eaf5;--teal-200:#c5d3e8;--teal-500:#3b5b8f;--teal-600:#1e3a68;--teal-700:#17305a;--teal-800:#0f2347;
+ --gold:#b08a35;--gold-soft:#f6efdc;
+ --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --font-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+ --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+ --shadow-md:0 8px 24px -12px rgba(16,24,40,.16);
+ color-scheme:light;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{background:#f4f6fa;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:#fff}
+.app-header{top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.94);border-bottom:1px solid #e3e7ef;box-shadow:none}
+.app-header::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--gold),rgba(176,138,53,0) 70%)}
+.brand-icon{background:linear-gradient(145deg,#1e3a68,#0f2347);box-shadow:0 6px 14px rgba(15,35,71,.28),inset 0 0 0 1px rgba(176,138,53,.55);border-radius:12px}
+.brand-title{font-family:var(--font-serif);font-size:1.15rem;font-weight:700;letter-spacing:.01em;color:#0f2347}
+.brand-subtitle{font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:var(--gold)}
+.card,.output-card,.modal-box{border-radius:16px;border:1px solid #e3e7ef;box-shadow:0 1px 2px rgba(16,24,40,.04),var(--shadow-md)}
+.card-header{border-bottom:1px solid #eef1f6}
+.card-title,.modal-head h2,.modal-head h3{font-family:var(--font-serif);font-weight:600;color:#0f2347;letter-spacing:.005em}
+.card-desc,.field-hint{color:var(--slate-500)}
+.field-label{font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--slate-600)}
+.output-card{border-top:3px solid var(--gold)}
+.btn{border-radius:10px;letter-spacing:.01em}
+.btn-teal{background:linear-gradient(180deg,#24467c,#17305a);box-shadow:0 4px 12px rgba(15,35,71,.25)}
+.btn-teal:hover{background:linear-gradient(180deg,#1e3a68,#0f2347)}
+.btn-outline,.select-preset{border-radius:10px;border-color:#d5dbe6}
+.input-control,.textarea-control{border-radius:10px;border-color:#d5dbe6;transition:border-color .15s,box-shadow .15s}
+.input-control:focus,.textarea-control:focus,.select-preset:focus{outline:none;border-color:var(--teal-600);box-shadow:0 0 0 3px rgba(30,58,104,.14)}
+.pill{letter-spacing:.03em}
+.toast-popup{background:#0f2347;border-radius:12px;box-shadow:0 12px 28px rgba(15,35,71,.35)}
+.main-container{padding-bottom:3rem}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="IPD CDSS">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317305a'/%3E%3Cpath d='M28 14h8v14h14v8H36v14h-8V36H14v-8h14z' fill='%23d4b062'/%3E%3C/svg%3E">
+<style id="theme-modes">
+body,.app-header,body::before{transition:background-color .2s,color .2s}
+:root{--surface:#fff}
+#themeToggle .ico-sun{display:none}
+:root[data-theme="dark"] #themeToggle .ico-sun{display:block}
+:root[data-theme="dark"] #themeToggle .ico-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #themeToggle .ico-sun{display:block}:root:not([data-theme="light"]) #themeToggle .ico-moon{display:none}}
+:root[data-theme="dark"]{--slate-50:#0b1220;--slate-100:#111a2c;--slate-200:#1f2b42;--slate-300:#2f3e5a;--slate-400:#6b7b99;--slate-500:#8b9bb8;--slate-600:#aab6cc;--slate-700:#ccd5e4;--slate-800:#e2e8f2;--slate-900:#f4f6fb;
+--teal-50:#14233f;--teal-100:#1b2f52;--teal-200:#2b4676;--teal-500:#7ea1db;--teal-600:#3a63a6;--teal-700:#a9c3ee;--teal-800:#c9daf5;
+--rose-50:#3a1620;--rose-100:#4a1b28;--rose-200:#6b2535;--rose-600:#fb7185;--rose-700:#fda4af;
+--amber-50:#3a2a0c;--amber-100:#4a3510;--amber-200:#6b4d14;--amber-700:#fbbf24;--amber-800:#fcd34d;
+--sky-50:#0c2a3d;--sky-100:#10374f;--sky-200:#1a4d6e;--sky-800:#7dd3fc;
+--emerald-50:#0c2e22;--emerald-100:#11402f;--emerald-500:#34d399;--emerald-700:#6ee7b7;--emerald-800:#a7f3d0;
+--indigo-50:#1e2150;--indigo-600:#a5b4fc;--gold:#d4b062;--gold-soft:#2a2314;--surface:#131c2e;color-scheme:dark;}
+:root[data-theme="dark"] body{background:#0b1220}
+:root[data-theme="dark"] body::before{background:#131c2e}
+:root[data-theme="dark"] .app-header{background:rgba(19,28,46,.94);border-bottom-color:#1f2b42}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .output-card,:root[data-theme="dark"] .modal-box,:root[data-theme="dark"] .check-card,:root[data-theme="dark"] .mini-check,:root[data-theme="dark"] .output-body,:root[data-theme="dark"] .chip-item,:root[data-theme="dark"] .btn-outline,:root[data-theme="dark"] .select-preset,:root[data-theme="dark"] .input-control,:root[data-theme="dark"] .select-control,:root[data-theme="dark"] .textarea-control,:root[data-theme="dark"] .tab-btn.active{background:var(--surface);border-color:#1f2b42;color:var(--slate-800)}
+:root[data-theme="dark"] .card{background:linear-gradient(145deg,#131c2e 60%,#14233f 100%)}
+:root[data-theme="dark"] .brand-title,:root[data-theme="dark"] .card-title,:root[data-theme="dark"] .modal-head h2,:root[data-theme="dark"] .modal-head h3{color:#e2e8f2}
+:root[data-theme="dark"] .btn-teal{background:linear-gradient(180deg,#4672b8,#3a63a6);color:#fff}
+:root[data-theme="dark"] .toast-popup{background:#e2e8f2;color:#0b1220}
+:root[data-theme="dark"] #editableOutput{background:#0b1220!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--slate-50:#0b1220;--slate-100:#111a2c;--slate-200:#1f2b42;--slate-300:#2f3e5a;--slate-400:#6b7b99;--slate-500:#8b9bb8;--slate-600:#aab6cc;--slate-700:#ccd5e4;--slate-800:#e2e8f2;--slate-900:#f4f6fb;
+--teal-50:#14233f;--teal-100:#1b2f52;--teal-200:#2b4676;--teal-500:#7ea1db;--teal-600:#3a63a6;--teal-700:#a9c3ee;--teal-800:#c9daf5;
+--rose-50:#3a1620;--rose-100:#4a1b28;--rose-200:#6b2535;--rose-600:#fb7185;--rose-700:#fda4af;
+--amber-50:#3a2a0c;--amber-100:#4a3510;--amber-200:#6b4d14;--amber-700:#fbbf24;--amber-800:#fcd34d;
+--sky-50:#0c2a3d;--sky-100:#10374f;--sky-200:#1a4d6e;--sky-800:#7dd3fc;
+--emerald-50:#0c2e22;--emerald-100:#11402f;--emerald-500:#34d399;--emerald-700:#6ee7b7;--emerald-800:#a7f3d0;
+--indigo-50:#1e2150;--indigo-600:#a5b4fc;--gold:#d4b062;--gold-soft:#2a2314;--surface:#131c2e;color-scheme:dark;}
+:root:not([data-theme="light"]) body{background:#0b1220}
+:root:not([data-theme="light"]) body::before{background:#131c2e}
+:root:not([data-theme="light"]) .app-header{background:rgba(19,28,46,.94);border-bottom-color:#1f2b42}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .output-card,:root:not([data-theme="light"]) .modal-box,:root:not([data-theme="light"]) .check-card,:root:not([data-theme="light"]) .mini-check,:root:not([data-theme="light"]) .output-body,:root:not([data-theme="light"]) .chip-item,:root:not([data-theme="light"]) .btn-outline,:root:not([data-theme="light"]) .select-preset,:root:not([data-theme="light"]) .input-control,:root:not([data-theme="light"]) .select-control,:root:not([data-theme="light"]) .textarea-control,:root:not([data-theme="light"]) .tab-btn.active{background:var(--surface);border-color:#1f2b42;color:var(--slate-800)}
+:root:not([data-theme="light"]) .card{background:linear-gradient(145deg,#131c2e 60%,#14233f 100%)}
+:root:not([data-theme="light"]) .brand-title,:root:not([data-theme="light"]) .card-title,:root:not([data-theme="light"]) .modal-head h2,:root:not([data-theme="light"]) .modal-head h3{color:#e2e8f2}
+:root:not([data-theme="light"]) .btn-teal{background:linear-gradient(180deg,#4672b8,#3a63a6);color:#fff}
+:root:not([data-theme="light"]) .toast-popup{background:#e2e8f2;color:#0b1220}
+:root:not([data-theme="light"]) #editableOutput{background:#0b1220!important}}
+</style>
+<style id="dark-contrast-fix">
+:root[data-theme="dark"] .btn-dark{background:#2b3a58;color:#f4f6fb;border-color:#41557f}
+:root[data-theme="dark"] .btn-dark:hover{background:#364970}
+:root[data-theme="dark"] .progress-box{background:#0a101c;color:#f4f6fb;border:1px solid #2f3e5a}
+:root[data-theme="dark"] .progress-top,:root[data-theme="dark"] #ocrStatusLabel{color:#f4f6fb}
+:root[data-theme="dark"] .progress-track{background:#2f3e5a}
+:root[data-theme="dark"] .output-header{background:linear-gradient(135deg,#0a101c,#1b2f52);color:#f4f6fb}
+:root[data-theme="dark"] .output-header *{color:inherit}
+:root[data-theme="dark"] .output-header .btn-wa{color:#052e16}
+:root[data-theme="dark"] .output-header .btn-outline,:root[data-theme="dark"] .output-header .btn-teal-soft{color:#f4f6fb;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+:root[data-theme="dark"] .card-smart,:root[data-theme="dark"] .card-smart .card-title,:root[data-theme="dark"] .card-smart .card-desc,:root[data-theme="dark"] .extract-panel,:root[data-theme="dark"] #pdfFileName{color:#e2e8f2}
+:root[data-theme="dark"] .card-smart .card-desc{color:#aab6cc}
+:root[data-theme="dark"] .btn-outline,:root[data-theme="dark"] .select-preset,:root[data-theme="dark"] label.btn-outline{color:#e2e8f2}
+:root[data-theme="dark"] .media-thumb{background:#0b1220;border-color:#2f3e5a}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .btn-dark{background:#2b3a58;color:#f4f6fb;border-color:#41557f}
+:root:not([data-theme="light"]) .btn-dark:hover{background:#364970}
+:root:not([data-theme="light"]) .progress-box{background:#0a101c;color:#f4f6fb;border:1px solid #2f3e5a}
+:root:not([data-theme="light"]) .progress-top,:root:not([data-theme="light"]) #ocrStatusLabel{color:#f4f6fb}
+:root:not([data-theme="light"]) .progress-track{background:#2f3e5a}
+:root:not([data-theme="light"]) .output-header{background:linear-gradient(135deg,#0a101c,#1b2f52);color:#f4f6fb}
+:root:not([data-theme="light"]) .output-header *{color:inherit}
+:root:not([data-theme="light"]) .output-header .btn-wa{color:#052e16}
+:root:not([data-theme="light"]) .output-header .btn-outline,:root:not([data-theme="light"]) .output-header .btn-teal-soft{color:#f4f6fb;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+:root:not([data-theme="light"]) .card-smart,:root:not([data-theme="light"]) .card-smart .card-title,:root:not([data-theme="light"]) .card-smart .card-desc,:root:not([data-theme="light"]) .extract-panel,:root:not([data-theme="light"]) #pdfFileName{color:#e2e8f2}
+:root:not([data-theme="light"]) .card-smart .card-desc{color:#aab6cc}
+:root:not([data-theme="light"]) .btn-outline,:root:not([data-theme="light"]) .select-preset,:root:not([data-theme="light"]) label.btn-outline{color:#e2e8f2}
+:root:not([data-theme="light"]) .media-thumb{background:#0b1220;border-color:#2f3e5a}
+}
+</style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">IPD Clinical Decision Support</h1>
+          <p class="brand-subtitle">Generator Otomatis Dx, PDx &amp; PTx Ilmu Penyakit Dalam</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="installBtn" class="btn btn-teal-soft" onclick="installApp()" title="Pasang aplikasi di layar utama">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          <span>Pasang</span>
+        </button>
+
+        <button type="button" id="themeToggle" class="btn btn-outline" onclick="toggleTheme()" aria-label="Ganti mode terang/gelap" title="Mode terang/gelap">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4"/></svg>
+        </button>
+
+        <button type="button" class="btn btn-danger-soft" onclick="resetAll()" title="Reset semua input">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast-popup" role="status" aria-live="polite">
+    <span style="width:9px;height:9px;border-radius:50%;background:#34d399;display:inline-block;"></span>
+    <span id="toastMsg">Berhasil disalin!</span>
+  </div>
+
+  <!-- LIVE CAMERA VIEWFINDER MODAL -->
+  <div id="liveCameraModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="camModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:0.55rem;">
+          <span class="pulse-dot"></span>
+          <div>
+            <div id="camModalTitle" style="font-weight:700;font-size:0.875rem;">Kamera Pemindai Lembar Lab</div>
+            <div id="cameraModeSubtitle" style="font-size:0.7rem;color:#94a3b8;">Arahkan kamera ke angka hasil lab dengan jelas</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-dark" style="padding:0.35rem 0.65rem;min-height:30px;" onclick="closeLiveCamera()">✕</button>
+      </div>
+
+      <div class="camera-stage">
+        <video id="liveCameraVideo" autoplay playsinline muted></video>
+        <canvas id="liveCameraCanvas" class="hidden"></canvas>
+
+        <div id="cameraGuideOverlay" class="camera-frame-guide">
+          <span style="background:rgba(15,23,42,0.8);color:#6ee7b7;font-size:0.68rem;padding:2px 10px;border-radius:999px;">Pastikan angka lab fokus di dalam bingkai</span>
+        </div>
+
+        <div id="cameraFallbackMessage" class="camera-fallback hidden">
+          <div style="font-size:2rem;">📷</div>
+          <div id="cameraErrorTitle" style="font-weight:700;font-size:0.95rem;">Akses Kamera Langsung Dibatasi</div>
+          <p id="cameraErrorDesc" style="font-size:0.75rem;color:#cbd5e1;margin:0;max-width:300px;">Jendela pratinjau atau browser membatasi kamera langsung. Gunakan tombol di bawah untuk membuka kamera bawaan HP atau galeri.</p>
+          <label for="cameraCaptureInput" onclick="closeLiveCamera()" class="btn btn-wa" style="margin-top:0.35rem;">
+            <span>📲 Buka Kamera Bawaan / Galeri</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div style="display:flex;gap:0.6rem;">
+          <button type="button" id="switchCameraBtn" class="btn btn-dark" onclick="switchCameraFacing()">
+            <span>🔄 Putar Kamera</span>
+          </button>
+          <button type="button" id="shutterCaptureBtn" class="btn btn-wa" style="flex:1;" onclick="captureLivePhoto()">
+            <span>📸 Jepret &amp; Scan OCR</span>
+          </button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:#94a3b8;border-top:1px solid #1e293b;padding-top:0.5rem;">
+          <span>Atau gunakan kamera bawaan perangkat:</span>
+          <label for="cameraCaptureInput" onclick="closeLiveCamera()" style="color:#34d399;font-weight:700;text-decoration:underline;cursor:pointer;">Buka Kamera HP &rarr;</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-container">
+
+    <!-- LEFT COLUMN: CLINICAL INPUTS -->
+    <div class="col-stack">
+
+      <!-- BAGIAN 00: SMART MULTI-MODAL INPUT -->
+      <section class="card card-smart searchable-card" data-keywords="foto kamera upload pdf gambar ocr scan paste teks otomatis ekstrak lab resume">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-solid">00</span>
+            <div>
+              <div style="display:flex;align-items:center;gap:0.45rem;">
+                <h2 class="card-title">Input Cerdas: Foto, PDF &amp; Teks Klinis</h2>
+                <span class="pill pill-teal">Auto-Fill</span>
+              </div>
+              <p class="card-desc">Foto lembar lab/monitor, unggah PDF/gambar, atau tempel teks untuk mengisi otomatis</p>
+            </div>
+          </div>
+          <span class="pill pill-success">🔒 100% Lokal di Perangkat</span>
+        </div>
+
+        <!-- Hidden Accessible File Inputs -->
+        <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" onchange="handleMediaUpload(event)" class="sr-only">
+        <input type="file" id="fileUploadInput" accept="image/*,application/pdf,.pdf" onchange="handleMediaUpload(event)" class="sr-only">
+
+        <!-- 3 Mobile-First Buttons -->
+        <div class="smart-actions">
+          <button type="button" class="btn btn-teal" onclick="openLiveCamera()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Ambil Foto</span>
+          </button>
+
+          <label for="fileUploadInput" class="btn btn-dark">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload Foto / PDF</span>
+          </label>
+
+          <button type="button" class="btn btn-outline" onclick="togglePasteArea()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>Paste Teks Data</span>
+          </button>
+        </div>
+
+        <!-- Textarea Paste Lab/EMR -->
+        <div>
+          <textarea id="rawClinicalText" class="textarea-control" rows="3" placeholder="Tempel teks hasil lab WA/EMR atau catatan klinis di sini... Contoh: TD 185/105, GDA 312, Ureum 86, SK 3.4, Hb 8.1, Kalium 5.9, Natrium 127, Tubex positif, Leukosit urin positif, keluhan gangren pedis dan kesemutan..."></textarea>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-top:0.55rem;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+              <button type="button" class="btn btn-emerald" onclick="processClinicalText()">⚡ Ekstrak &amp; Isi Otomatis</button>
+              <button type="button" class="btn btn-outline" style="padding:0.45rem 0.7rem;font-size:0.75rem;" onclick="fillSampleRawText()">Isi Contoh Teks</button>
+            </div>
+            <button type="button" id="clearMediaBtn" class="hidden" onclick="clearExtractedMedia()" style="background:none;border:none;color:var(--rose-600);font-size:0.75rem;font-weight:700;cursor:pointer;text-decoration:underline;">Hapus Dokumen/Teks</button>
+          </div>
+        </div>
+
+        <!-- OCR / PDF Progress -->
+        <div id="ocrProgressBox" class="progress-box hidden">
+          <div class="progress-top">
+            <span id="ocrStatusLabel">Membaca dokumen...</span>
+            <span id="ocrPercentLabel" style="font-family:var(--font-mono);color:#34d399;">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="ocrProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Extraction Result Panel -->
+        <div id="extractionResultPanel" class="extract-panel hidden">
+          <div id="mediaPreviewContainer" class="media-thumb hidden">
+            <img id="imagePreviewEl" src="" alt="Preview Dokumen" class="hidden">
+            <div id="pdfPreviewBadge" class="hidden" style="text-align:center;padding:0.4rem;">
+              <div style="font-size:1.5rem;">📄</div>
+              <div id="pdfFileName" style="font-size:0.65rem;font-weight:700;color:var(--slate-700);word-break:break-all;">dokumen.pdf</div>
+            </div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.75rem;font-weight:700;color:var(--slate-700);">Parameter Berhasil Diekstrak:</span>
+              <span id="extractedCountBadge" class="pill pill-success">0 parameter</span>
+            </div>
+            <div id="extractedBadgesList" class="badges-wrap"></div>
+            <p id="ureumConversionNote" class="hidden" style="margin:0.5rem 0 0;padding:0.45rem 0.65rem;border-radius:8px;background:var(--amber-50);border:1px solid var(--amber-200);color:var(--amber-800);font-size:0.7rem;font-weight:600;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICK FILTER SEARCH -->
+      <div class="card" style="padding:0.85rem 1rem;">
+        <div class="input-wrap">
+          <input type="text" id="searchFilter" class="input-control" oninput="filterSections(this.value)" placeholder="🔍 Cari cepat parameter, diagnosis, atau gejala (mis. GDA, Kalium, CKD, Vertigo, Tifoid)...">
+          <button type="button" id="clearSearchBtn" class="hidden" onclick="clearSearch()" style="position:absolute;right:10px;background:var(--slate-200);border:none;border-radius:6px;padding:2px 8px;font-size:0.75rem;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+      </div>
+
+      <!-- BAGIAN 01: TANDA VITAL & KARDIOVASKULAR -->
+      <section class="card searchable-card" data-keywords="tensi tekanan darah sistolik diastolik hipertensi stage 2 emergency nicardipine ntg cedocard">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-rose">01</span>
+            <div>
+              <h2 class="card-title">Tanda Vital &amp; Kardiovaskular</h2>
+              <p class="card-desc">Evaluasi Hipertensi Stage 2 &amp; Protokol Hipertensi Emergency</p>
+            </div>
+          </div>
+          <div id="badge-bp"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="in_ts" style="margin-bottom:0.35rem;">Tekanan Darah Sistolik / TS (mmHg)</label>
+            <div class="input-wrap">
+              <input type="number" id="in_ts" class="input-control" oninput="evaluateAll()" placeholder="Contoh: 185">
+              <span class="input-unit">mmHg</span>
+            </div>
+            <p class="field-hint">TS &ge; 160 &rarr; HT Stage 2 | TS &ge; 100 (bila Emergency aktif)</p>
+          </div>
+
+          <div>
+            <label class="field-label" for="in_td" style="margin-bottom:0.35rem;">Tekanan Darah Diastolik / TD (mmHg)</label>
+            <div class="input-wrap">
+              <input type="number" id="in_td" class="input-control" oninput="evaluateAll()" placeholder="Contoh: 100">
+              <span class="input-unit">mmHg</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px solid var(--slate-100);">
+          <label class="check-card" style="background:var(--slate-50);">
+            <input type="checkbox" id="chk_ht_emergency" onchange="evaluateAll()">
+            <div style="flex:1;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.35rem;">
+                <span class="check-title">Hipertensi Emergency Aktif (Target Organ Damage)</span>
+                <span class="pill pill-danger">Syarat: TS &ge; 100</span>
+              </div>
+              <div class="check-sub">Mengaktifkan protokol Pump Nicardipine, NTG (bila &gt;220), dan dosis Cedocard sesuai rentang TS.</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- BAGIAN 02: PARAMETER LABORATORIUM & DARAH -->
+      <section class="card searchable-card" data-keywords="lab laboratorium gda diabetes melitus bun sk kreatinin ckd aki hb anemia kalium hiperk hipok natrium hipona hiperna kalsium hipoca sgot sgpt liver tsh tiroid hipertiroid hipotiroid leukosit isk tubex salmonella tifoid">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-teal">02</span>
+            <div>
+              <h2 class="card-title">Parameter Laboratorium &amp; Darah</h2>
+              <p class="card-desc">Isi angka lab untuk deteksi kriteria diagnosis otomatis</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- GDA -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_gda">GDA (mg/dL)</label>
+              <span id="badge-gda"></span>
+            </div>
+            <input type="number" step="any" id="in_gda" class="input-control" oninput="evaluateAll()" placeholder="> 200 = DM">
+            <p class="field-hint">Kriteria DM: GDA &gt; 200</p>
+          </div>
+
+          <!-- BUN -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_bun">BUN (mg/dL)</label>
+              <span id="badge-bun-sk" style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--slate-500);">Rasio: -</span>
+            </div>
+            <input type="number" step="any" id="in_bun" class="input-control" oninput="evaluateAll()" placeholder="Mis. 45">
+            <p class="field-hint">Hitung rasio BUN : SK</p>
+          </div>
+
+          <!-- SK -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_sk">Serum Kreatinin / SK</label>
+              <span id="badge-renal"></span>
+            </div>
+            <input type="number" step="any" id="in_sk" class="input-control" oninput="evaluateAll()" placeholder="Mis. 3.2">
+            <p class="field-hint">BUN:SK &lt; 20 (CKD5) | &gt; 20 (AKI)</p>
+          </div>
+
+          <!-- Hb -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_hb">Hemoglobin / Hb (g/dL)</label>
+              <span id="badge-hb"></span>
+            </div>
+            <input type="number" step="any" id="in_hb" class="input-control" oninput="evaluateAll()" placeholder="<= 10 = Anemia">
+            <p class="field-hint">Target tergantung status CKD</p>
+          </div>
+
+          <!-- Kalium -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_k">Kalium / K (mmol/L)</label>
+              <span id="badge-k"></span>
+            </div>
+            <input type="number" step="any" id="in_k" class="input-control" oninput="evaluateAll()" placeholder="< 3 | > 5.5">
+            <p class="field-hint">&gt; 5,5 HiperK | &lt; 3 HipoK</p>
+          </div>
+
+          <!-- Natrium -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_na">Natrium / Na (mmol/L)</label>
+              <span id="badge-na"></span>
+            </div>
+            <input type="number" step="any" id="in_na" class="input-control" oninput="evaluateAll()" placeholder="< 130 | > 145">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.3rem;">
+              <span style="font-size:0.68rem;color:var(--slate-500);">&lt; 130 HipoNa</span>
+              <label style="display:inline-flex;align-items:center;gap:3px;font-size:0.65rem;color:var(--slate-600);cursor:pointer;">
+                <input type="checkbox" id="chk_strict_hyperna" onchange="evaluateAll()">
+                <span>Aturan &gt;130</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Kalsium -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="in_ca">Kalsium / Ca (mg/dL)</label>
+              <span id="badge-ca"></span>
+            </div>
+            <input type="number" step="any" id="in_ca" class="input-control" oninput="evaluateAll()" placeholder="< 8.5 = HipoCa">
+            <p class="field-hint">Atau centang HipoCa di bawah</p>
+          </div>
+
+          <!-- SGOT / SGPT -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="sel_liver">SGOT / SGPT</label>
+              <span id="badge-liver"></span>
+            </div>
+            <select id="sel_liver" class="select-control" onchange="evaluateAll()">
+              <option value="normal">Normal / Belum Diperiksa</option>
+              <option value="elevated">Meningkat (Liver Injury)</option>
+            </select>
+            <p class="field-hint">Meningkat &rarr; SNMC 1x1</p>
+          </div>
+
+          <!-- TSH -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="sel_tsh">Kadar TSH</label>
+              <span id="badge-tsh"></span>
+            </div>
+            <select id="sel_tsh" class="select-control" onchange="evaluateAll()">
+              <option value="normal">Normal / Belum Diperiksa</option>
+              <option value="low">TSH Turun (Hipertiroid)</option>
+              <option value="high">TSH Naik (Hipotiroid)</option>
+            </select>
+            <p class="field-hint">Turun: PTU | Naik: Euthyrox</p>
+          </div>
+
+          <!-- Leukosit Urin -->
+          <div class="field-box">
+            <div class="field-header">
+              <label class="field-label" for="sel_leukosit">Leukosit Urin</label>
+              <span id="badge-isk"></span>
+            </div>
+            <select id="sel_leukosit" class="select-control" onchange="evaluateAll()">
+              <option value="neg">Negatif / Normal</option>
+              <option value="pos">Positif (ISK)</option>
+            </select>
+            <p class="field-hint">Positif &rarr; Urotractin 3x1</p>
+          </div>
+
+          <!-- Tubex / IgM Salmonella -->
+          <div class="field-box" style="grid-column: span 2;">
+            <div class="field-header">
+              <label class="field-label" for="sel_salmonella">Tubex TF / IgM Salmonella</label>
+              <span id="badge-tifoid"></span>
+            </div>
+            <select id="sel_salmonella" class="select-control" onchange="evaluateAll()">
+              <option value="neg">Negatif / Belum Diperiksa</option>
+              <option value="pos">Positif (Demam Tifoid)</option>
+            </select>
+            <p class="field-hint">Positif &rarr; Ceftriaxon 2x1</p>
+          </div>
+        </div>
+
+        <div style="margin-top:0.8rem;padding-top:0.75rem;border-top:1px solid var(--slate-100);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.73rem;color:var(--slate-500);">
+          <span>Catatan CKD St 5: Otomatis terdeteksi bila (BUN:SK &lt; 20) atau SK &gt; 2 (atau pilih status CKD di bawah).</span>
+          <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;color:var(--slate-700);font-weight:600;">
+            <input type="checkbox" id="chk_sk_under2_rule" onchange="evaluateAll()">
+            <span>Aktifkan juga kriteria SK &lt; 2 untuk CKD St 5</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- BAGIAN 03: STATUS CKD & KONTEKS TRANSFUSI ANEMIA -->
+      <section class="card searchable-card" data-keywords="ckd hd hemodialisa pci anemia transfusi prc">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-indigo">03</span>
+            <div>
+              <h2 class="card-title">Status Ginjal (CKD) &amp; Konteks Transfusi</h2>
+              <p class="card-desc">Menentukan target Hb transfusi PRC &amp; terapi CKD</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label class="check-card">
+            <input type="radio" name="ckd_status" value="none" checked onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Bukan CKD / Tidak Diketahui</div>
+              <div class="check-sub">Target transfusi Anemia: s/d Hb &gt; 10</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="radio" name="ckd_status" value="ckd" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">CKD (Non-HD / Stage 5)</div>
+              <div class="check-sub">Target transfusi Anemia: s/d Hb &gt; 9</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="radio" name="ckd_status" value="ckd_hd" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">CKD durante HD</div>
+              <div class="check-sub">Target transfusi Anemia: s/d Hb &gt; 9</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="radio" name="ckd_status" value="ckd_hd_pci" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">CKD durante HD + Plan PCI</div>
+              <div class="check-sub">Target transfusi Anemia: s/d Hb &gt; 10</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- BAGIAN 04: CHECKLIST GEJALA KLINIS & KONDISI KHUSUS -->
+      <section class="card searchable-card" data-keywords="asidosis metabolik dhf demam ganggren pedis selulitis kesemutan polineuropati diare geads batu empedu kolelitiasis sludge vertigo kencing merah hematuria ileus obstruksi paralitik hipokalsemia">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-amber">04</span>
+            <div>
+              <h2 class="card-title">Gejala Klinis &amp; Kondisi Khusus</h2>
+              <p class="card-desc">Centang temuan klinis pasien atau diagnosis spesifik</p>
+            </div>
+          </div>
+          <span id="activeConditionCount" class="pill pill-slate">0 dipilih</span>
+        </div>
+
+        <div class="grid-2">
+          <label class="check-card">
+            <input type="checkbox" id="cond_asidosis" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Asidosis Metabolik</div>
+              <div class="check-sub">Koreksi Nabic 50 mEq dlm 250 cc PZ / 8 jam, diulang dosis sama / 16 jam</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_dhf" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Obs Febris ec DHF Grade 2</div>
+              <div class="check-sub">Infus Asering : Sanbe Haes 3:1</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_ganggren" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Ganggren Pedis</div>
+              <div class="check-sub">Ceftriaxon + Metronidazole (otomatis gabung bila DM)</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_selulitis" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Selulitis</div>
+              <div class="check-sub">Metronidazole 3x500 mg iv, Ceftriaxon 2x1</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_kesemutan" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Kesemutan (Polineuropati)</div>
+              <div class="check-sub">Pregabalin 2x75 mg</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_diare" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Diare (GEADS)</div>
+              <div class="check-sub">Interlac 1x1 malam, Domperidone 3x1, Pularex 3x2 tab</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_kolelitiasis" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Batu Empedu / Sludge (Kolelitiasis)</div>
+              <div class="check-sub">UDCA 3x1</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_vertigo" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Pusing Berputar-putar (Vertigo)</div>
+              <div class="check-sub">Flunarizine 3x1, Betahistine 3x6 mg</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_hematuria" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Kencing Merah (Hematuria)</div>
+              <div class="check-sub">Vit K 3x1, As. traneksamat 3x1, Adona 2x1 drip dlm PZ 100 cc</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_ileus_obstruksi" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Ileus Obstruksi</div>
+              <div class="check-sub">Furamin 1x1, Primperan 3x1</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_ileus_paralitik" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Ileus Paralitik</div>
+              <div class="check-sub">Furamin 1x1, Primperan 3x1</div>
+            </div>
+          </label>
+
+          <label class="check-card">
+            <input type="checkbox" id="cond_hipoca" onchange="evaluateAll()">
+            <div>
+              <div class="check-title">Hipokalsemia (HipoCa)</div>
+              <div class="check-sub">Ca gluconas 2x1 drip dalam PZ 100</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- BAGIAN 05: TERAPI DASAR & OVERRIDE MANUAL -->
+      <section class="card searchable-card" data-keywords="terapi dasar infus pz omeprazole ondansetron santagesik manual diagnosis">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge step-slate">05</span>
+            <div>
+              <h2 class="card-title">Terapi Dasar &amp; Pilihan Diagnosis Manual</h2>
+              <p class="card-desc">Atur regimen dasar atau centang langsung diagnosis bila belum ada hasil lab</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="base-therapy-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--teal-800);">Terapi Dasar Standar IPD</span>
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.75rem;font-weight:700;color:var(--teal-700);cursor:pointer;">
+              <input type="checkbox" id="chk_base_therapy" checked onchange="evaluateAll()">
+              <span>Sertakan Terapi Dasar</span>
+            </label>
+          </div>
+
+          <div class="base-grid">
+            <label class="mini-check">
+              <input type="checkbox" id="base_infus" checked onchange="evaluateAll()">
+              <span>Infus PZ 14 tpm</span>
+            </label>
+            <label class="mini-check">
+              <input type="checkbox" id="base_omeprazole" checked onchange="evaluateAll()">
+              <span>Omeprazole 2x1</span>
+            </label>
+            <label class="mini-check">
+              <input type="checkbox" id="base_ondansetron" checked onchange="evaluateAll()">
+              <span>Ondansetron 3x1</span>
+            </label>
+            <label class="mini-check">
+              <input type="checkbox" id="base_santagesik" checked onchange="evaluateAll()">
+              <span>Santagesik 3x1</span>
+            </label>
+          </div>
+
+          <p id="infusOverrideNotice" class="hidden" style="margin:0.5rem 0 0;font-size:0.7rem;font-weight:600;color:var(--amber-700);">
+            *Catatan: Infus PZ 14 tpm otomatis diganti karena terdapat protokol cairan khusus (DHF / HipoNa / HiperNa).
+          </p>
+        </div>
+
+        <details>
+          <summary style="cursor:pointer;font-size:0.75rem;font-weight:700;color:var(--slate-600);user-select:none;">+ Pilih Diagnosis Manual Tanpa Input Angka Lab (Opsional)</summary>
+          <div class="grid-3" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--slate-100);">
+            <label class="mini-check"><input type="checkbox" id="man_dm" onchange="evaluateAll()"><span>Diabetes Mellitus</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_ckd5" onchange="evaluateAll()"><span>CKD Stage 5</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_aki" onchange="evaluateAll()"><span>Insufisiensi Renal / AKI</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_ht2" onchange="evaluateAll()"><span>Hipertensi Stage 2</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_anemia" onchange="evaluateAll()"><span>Anemia</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_hiperk" onchange="evaluateAll()"><span>Hiperkalemia</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_hipona" onchange="evaluateAll()"><span>Hiponatremia</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_hipok" onchange="evaluateAll()"><span>Hipokalemia</span></label>
+            <label class="mini-check"><input type="checkbox" id="man_hiperna" onchange="evaluateAll()"><span>Hipernatremia</span></label>
+          </div>
+        </details>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY REAL-TIME OUTPUT & RULE BREAKDOWN -->
+    <div class="col-stack right-sticky">
+
+      <!-- OUTPUT CARD -->
+      <div class="output-card">
+        <div class="output-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="pulse-dot"></span>
+              <h2 style="margin:0;font-size:0.95rem;font-weight:800;">Hasil Jawaban / Rencana IPD</h2>
+            </div>
+            <p style="margin:0.15rem 0 0;font-size:0.72rem;color:#cbd5e1;"><span id="dxSummaryCount">0</span> Diagnosis Aktif • Poin ke bawah (Dx, PDx, PTx)</p>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" class="btn btn-wa" onclick="copyWhatsAppText()" title="Salin dengan format bold WhatsApp & poin ke bawah">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.182-1.359a9.93 9.93 0 004.849 1.26h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.921-7.05A9.903 9.903 0 0012.031 2zm5.817 14.253c-.244.688-1.418 1.316-1.976 1.398-.506.075-1.147.107-1.851-.116-.427-.135-.975-.316-1.676-.619-2.948-1.273-4.873-4.241-5.02-4.437-.147-.196-1.199-1.595-1.199-3.043 0-1.448.759-2.16 1.028-2.454.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.244.588.832 2.032.905 2.179.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.637 2.037 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.17 1.399z"/>
+              </svg>
+              <span>Salin WhatsApp</span>
+            </button>
+
+            <button type="button" class="btn btn-dark" style="border-color:var(--slate-600);" onclick="copyOutputText()" title="Salin teks polos tanpa tanda bintang WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Salin Teks Polos</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="output-toolbar">
+          <div class="tab-group">
+            <button type="button" id="tabPreview" class="tab-btn active" onclick="switchOutputMode('preview')">Tampilan Terstruktur</button>
+            <button type="button" id="tabEdit" class="tab-btn" onclick="switchOutputMode('edit')">Edit Teks Bebas</button>
+          </div>
+          <span id="editedIndicator" class="pill pill-warning hidden">Diedit manual</span>
+        </div>
+
+        <!-- Structured Preview -->
+        <div id="previewContainer" class="output-body">
+          <pre id="formattedOutput" class="output-pre"></pre>
+        </div>
+
+        <!-- Free Text Editor -->
+        <div id="editContainer" class="output-body hidden">
+          <textarea id="editableOutput" class="textarea-control" rows="16" style="font-family:var(--font-mono);font-size:0.8125rem;background:var(--slate-50);" oninput="onManualTextEdit()"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.45rem;">
+            <button type="button" onclick="syncBackFromAuto()" style="background:none;border:none;color:var(--teal-700);font-size:0.75rem;font-weight:700;cursor:pointer;text-decoration:underline;">↻ Kembalikan ke hasil otomatis</button>
+          </div>
+        </div>
+
+        <!-- Add Manual Item -->
+        <div class="output-footer">
+          <label class="field-label" style="font-size:0.6875rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--slate-500);">Tambah Item Manual ke Output</label>
+          <div class="manual-row">
+            <select id="manualTargetSection" class="select-control" style="width:auto;font-weight:700;font-size:0.75rem;">
+              <option value="dx">+ Dx</option>
+              <option value="pdx">+ PDx</option>
+              <option value="ptx" selected>+ PTx</option>
+            </select>
+            <input type="text" id="manualItemInput" class="input-control" style="font-size:0.75rem;" onkeydown="if(event.key==='Enter') addManualItem()" placeholder="Ketik obat/pemeriksaan tambahan...">
+            <button type="button" class="btn btn-dark" onclick="addManualItem()">Tambah</button>
+          </div>
+          <div id="manualChips" class="badges-wrap"></div>
+        </div>
+      </div>
+
+      <!-- TRIGGERED RULES BREAKDOWN -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+          <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--slate-500);">Rincian Kriteria yang Terpenuhi</span>
+          <span id="ruleCountBadge" class="pill pill-teal">0 aturan</span>
+        </div>
+        <div id="triggeredRulesList" style="display:flex;flex-direction:column;gap:0.5rem;max-height:240px;overflow-y:auto;">
+          <p style="margin:0;font-size:0.75rem;color:var(--slate-400);font-style:italic;">Belum ada kriteria khusus yang terpenuhi. Silakan isi data lab/klinis di panel kiri.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // =====================================================================
+    // GLOBAL STATE
+    // =====================================================================
+    let manualAdditions = [];
+    let isManuallyEdited = false;
+    let currentGeneratedText = '';
+    let activeCameraStream = null;
+    let currentFacingMode = 'environment';
+
+    // Dynamic Lazy-Loader untuk Tesseract.js & PDF.js agar halaman langsung terbuka instan
+    function loadExternalScript(src) {
+      return new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[src="' + src + '"]');
+        if (existing) {
+          if (existing.dataset.loaded === 'true') {
+            resolve();
+            return;
+          }
+          existing.addEventListener('load', () => resolve());
+          existing.addEventListener('error', () => reject(new Error('Gagal memuat ' + src)));
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = () => {
+          script.dataset.loaded = 'true';
+          resolve();
+        };
+        script.onerror = () => reject(new Error('Gagal memuat ' + src));
+        document.head.appendChild(script);
+      });
+    }
+
+    // =====================================================================
+    // =====================================================================
+    // LIVE CAMERA VIEWFINDER (getUserMedia + NATIVE INPUT FALLBACK)
+    // =====================================================================
+    async function openLiveCamera() {
+      const modal = document.getElementById('liveCameraModal');
+      const fallbackBox = document.getElementById('cameraFallbackMessage');
+      const guideOverlay = document.getElementById('cameraGuideOverlay');
+      const shutterBtn = document.getElementById('shutterCaptureBtn');
+      const switchBtn = document.getElementById('switchCameraBtn');
+
+      modal.classList.remove('hidden');
+      fallbackBox.classList.add('hidden');
+      guideOverlay.classList.remove('hidden');
+      shutterBtn.disabled = false;
+      shutterBtn.style.opacity = '1';
+      switchBtn.disabled = false;
+      switchBtn.style.opacity = '1';
+
+      await startCameraStream(currentFacingMode);
+    }
+
+    async function startCameraStream(facingMode) {
+      stopCameraStream();
+      const videoEl = document.getElementById('liveCameraVideo');
+      const subtitleEl = document.getElementById('cameraModeSubtitle');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCameraFallback(
+          'Browser Tidak Mendukung Kamera Live',
+          'Perangkat atau jendela pratinjau ini tidak mendukung kamera langsung. Klik tombol di bawah untuk membuka kamera bawaan HP atau galeri.'
+        );
+        return;
+      }
+
+      try {
+        subtitleEl.textContent = 'Menghubungkan ke kamera...';
+        activeCameraStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: facingMode },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        });
+        videoEl.srcObject = activeCameraStream;
+        await videoEl.play();
+        subtitleEl.textContent = facingMode === 'environment'
+          ? 'Kamera Belakang Aktif • Arahkan ke lembar lab'
+          : 'Kamera Depan Aktif • Arahkan ke lembar lab';
+      } catch (err) {
+        let title = 'Akses Kamera Diblokir / Tidak Tersedia';
+        let desc = 'Izin kamera belum diberikan atau diblokir oleh sandbox browser. Silakan gunakan kamera bawaan HP atau pilih foto dari galeri.';
+        if (err && err.name === 'NotFoundError') {
+          title = 'Kamera Tidak Ditemukan';
+          desc = 'Tidak terdeteksi kamera pada perangkat ini. Silakan pilih file foto dari galeri.';
+        }
+        showCameraFallback(title, desc);
+      }
+    }
+
+    function showCameraFallback(title, desc) {
+      document.getElementById('cameraGuideOverlay').classList.add('hidden');
+      document.getElementById('cameraErrorTitle').textContent = title;
+      document.getElementById('cameraErrorDesc').textContent = desc;
+      document.getElementById('cameraFallbackMessage').classList.remove('hidden');
+      document.getElementById('cameraModeSubtitle').textContent = 'Gunakan mode kamera bawaan / galeri';
+      const shutterBtn = document.getElementById('shutterCaptureBtn');
+      const switchBtn = document.getElementById('switchCameraBtn');
+      shutterBtn.disabled = true;
+      shutterBtn.style.opacity = '0.45';
+      switchBtn.disabled = true;
+      switchBtn.style.opacity = '0.45';
+    }
+
+    function stopCameraStream() {
+      if (activeCameraStream) {
+        activeCameraStream.getTracks().forEach(t => t.stop());
+        activeCameraStream = null;
+      }
+      const videoEl = document.getElementById('liveCameraVideo');
+      if (videoEl) videoEl.srcObject = null;
+    }
+
+    function closeLiveCamera() {
+      stopCameraStream();
+      document.getElementById('liveCameraModal').classList.add('hidden');
+    }
+
+    async function switchCameraFacing() {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      await startCameraStream(currentFacingMode);
+    }
+
+    function captureLivePhoto() {
+      const videoEl = document.getElementById('liveCameraVideo');
+      const canvasEl = document.getElementById('liveCameraCanvas');
+      if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight) {
+        showToast('Kamera belum siap, tunggu sebentar.');
+        return;
+      }
+      canvasEl.width = videoEl.videoWidth;
+      canvasEl.height = videoEl.videoHeight;
+      const ctx = canvasEl.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+
+      canvasEl.toBlob(async (blob) => {
+        if (!blob) {
+          showToast('Gagal menangkap gambar.');
+          return;
+        }
+        const file = new File([blob], 'foto_lab_' + Date.now() + '.jpg', { type: 'image/jpeg' });
+        closeLiveCamera();
+        await processSelectedMediaFile(file);
+      }, 'image/jpeg', 0.92);
+    }
+
+    // =====================================================================
+    // MULTI-MODAL OCR (TESSERACT), PDF PARSER (PDF.JS) & SMART REGEX
+    // =====================================================================
+    function togglePasteArea() {
+      const textarea = document.getElementById('rawClinicalText');
+      textarea.focus();
+      textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function fillSampleRawText() {
+      const sample = 'Pasien IGD TD 185/105 mmHg. Hasil lab: GDA 312 mg/dL, Ureum 86 mg/dL, Kreatinin 3.4 mg/dL, Hb 8.1 g/dL, Kalium 5.9 mmol/L, Natrium 127 mmol/L, Kalsium 7.9 mg/dL, SGOT 78 U/L, SGPT 92 U/L, Tubex TF positif (+6), Leukosit urin positif. AGD: pH 7.26, HCO3 15. Pasien CKD pro HD, keluhan luka gangren pedis dextra dan kesemutan.';
+      document.getElementById('rawClinicalText').value = sample;
+      processClinicalText();
+    }
+
+    function clearExtractedMedia() {
+      document.getElementById('rawClinicalText').value = '';
+      document.getElementById('cameraCaptureInput').value = '';
+      document.getElementById('fileUploadInput').value = '';
+      document.getElementById('extractionResultPanel').classList.add('hidden');
+      document.getElementById('mediaPreviewContainer').classList.add('hidden');
+      document.getElementById('imagePreviewEl').classList.add('hidden');
+      document.getElementById('pdfPreviewBadge').classList.add('hidden');
+      document.getElementById('clearMediaBtn').classList.add('hidden');
+      showToast('Dokumen dan teks ekstraksi dibersihkan');
+    }
+
+    function updateProgress(percent, label) {
+      const box = document.getElementById('ocrProgressBox');
+      box.classList.remove('hidden');
+      document.getElementById('ocrProgressBar').style.width = Math.min(100, Math.max(0, percent)) + '%';
+      document.getElementById('ocrPercentLabel').textContent = Math.round(percent) + '%';
+      if (label) document.getElementById('ocrStatusLabel').textContent = label;
+    }
+
+    function hideProgress() {
+      setTimeout(() => {
+        document.getElementById('ocrProgressBox').classList.add('hidden');
+      }, 600);
+    }
+
+    async function handleMediaUpload(event) {
+      const inputEl = event.target;
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      await processSelectedMediaFile(file);
+      inputEl.value = '';
+    }
+
+    async function processSelectedMediaFile(file) {
+      const previewContainer = document.getElementById('mediaPreviewContainer');
+      const imgPreview = document.getElementById('imagePreviewEl');
+      const pdfBadge = document.getElementById('pdfPreviewBadge');
+      const resultPanel = document.getElementById('extractionResultPanel');
+
+      resultPanel.classList.remove('hidden');
+      previewContainer.classList.remove('hidden');
+      document.getElementById('clearMediaBtn').classList.remove('hidden');
+
+      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        imgPreview.classList.add('hidden');
+        pdfBadge.classList.remove('hidden');
+        document.getElementById('pdfFileName').textContent = file.name;
+        await extractTextFromPdf(file);
+      } else if (file.type.startsWith('image/')) {
+        pdfBadge.classList.add('hidden');
+        imgPreview.classList.remove('hidden');
+        const reader = new FileReader();
+        reader.onload = (e) => { imgPreview.src = e.target.result; };
+        reader.readAsDataURL(file);
+        await extractTextFromImage(file);
+      } else {
+        showToast('Format file tidak didukung. Gunakan Foto/Gambar atau PDF.');
+      }
+    }
+
+    async function extractTextFromPdf(file) {
+      try {
+        updateProgress(10, 'Memuat modul pembaca PDF...');
+        if (!window.pdfjsLib) {
+          await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+        }
+        if (!window.pdfjsLib) throw new Error('PDF.js gagal dimuat');
+
+        updateProgress(25, 'Membaca halaman PDF...');
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = '';
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          updateProgress(25 + (i / pdf.numPages) * 70, 'Mengekstrak teks halaman ' + i + '/' + pdf.numPages + '...');
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          fullText += content.items.map(it => it.str).join(' ') + '\n';
+        }
+
+        updateProgress(100, 'PDF selesai dibaca!');
+        hideProgress();
+
+        const cleanText = fullText.trim();
+        if (cleanText.length < 8) {
+          showToast('PDF tampak berupa scan gambar. Silakan screenshot/foto lalu unggah sebagai gambar untuk OCR.');
+        } else {
+          document.getElementById('rawClinicalText').value = cleanText;
+          processClinicalText();
+        }
+      } catch (err) {
+        hideProgress();
+        showToast('Gagal memuat modul PDF (cek koneksi internet). Anda tetap bisa tempel teks atau isi angka manual.');
+      }
+    }
+
+    async function extractTextFromImage(file) {
+      try {
+        updateProgress(10, 'Memuat modul OCR Tesseract...');
+        if (!window.Tesseract) {
+          await loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+        }
+        if (!window.Tesseract) throw new Error('Tesseract gagal dimuat');
+
+        updateProgress(20, 'Memindai angka & teks medis dari foto...');
+        const result = await Tesseract.recognize(file, 'ind+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text') {
+              updateProgress(25 + m.progress * 70, 'Membaca teks hasil lab...');
+            }
+          }
+        });
+
+        updateProgress(100, 'OCR selesai!');
+        hideProgress();
+
+        const extracted = (result.data && result.data.text) ? result.data.text.trim() : '';
+        document.getElementById('rawClinicalText').value = extracted;
+        if (extracted) {
+          processClinicalText();
+        } else {
+          showToast('Tidak ada teks terbaca jelas dari foto. Coba foto ulang dengan pencahayaan lebih terang.');
+        }
+      } catch (err) {
+        hideProgress();
+        showToast('OCR membutuhkan koneksi internet saat pertama kali memuat kamus. Silakan tempel teks atau isi angka manual.');
+      }
+    }
+
+    function processClinicalText() {
+      const raw = document.getElementById('rawClinicalText').value;
+      if (!raw || !raw.trim()) {
+        showToast('Masukkan atau unggah teks hasil lab/klinis terlebih dahulu.');
+        return;
+      }
+
+      const text = raw.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ');
+      const lower = text.toLowerCase();
+      const extractedItems = [];
+      let ureumNote = '';
+
+      const parseVal = (str) => {
+        if (!str) return null;
+        const cleaned = str.replace(',', '.').replace(/[^0-9.]/g, '');
+        const num = parseFloat(cleaned);
+        return isNaN(num) ? null : num;
+      };
+
+      // 1. Tekanan Darah
+      const bpMatch = text.match(/(?:td|tekanan\s*darah|tensi|bp)\s*[:=\-]?\s*(\d{2,3})\s*[\/\\]\s*(\d{2,3})/i);
+      if (bpMatch) {
+        const sys = parseInt(bpMatch[1], 10);
+        const dia = parseInt(bpMatch[2], 10);
+        if (sys >= 60 && sys <= 320) {
+          document.getElementById('in_ts').value = sys;
+          if (dia >= 30 && dia <= 200) document.getElementById('in_td').value = dia;
+          extractedItems.push('TD: ' + sys + '/' + dia + ' mmHg');
+        }
+      } else {
+        const sysOnly = text.match(/(?:sistolik|sistol|ts)\s*[:=\-]?\s*(\d{2,3})/i);
+        if (sysOnly) {
+          const sys = parseInt(sysOnly[1], 10);
+          document.getElementById('in_ts').value = sys;
+          extractedItems.push('TS: ' + sys + ' mmHg');
+        }
+      }
+
+      if (/(?:hipertensi\s*emergen|ht\s*emergen|krisis\s*hipertensi)/i.test(lower)) {
+        document.getElementById('chk_ht_emergency').checked = true;
+        extractedItems.push('HT Emergency: Aktif');
+      }
+
+      // 2. GDA / GDS
+      const gdaMatch = text.match(/(?:gda|gds|glukosa\s*(?:darah)?\s*(?:sewaktu|acak)?|blood\s*glucose)\s*[:=\-]?\s*(\d{2,4}(?:[.,]\d+)?)/i);
+      if (gdaMatch) {
+        const val = parseVal(gdaMatch[1]);
+        if (val !== null) {
+          document.getElementById('in_gda').value = val;
+          extractedItems.push('GDA: ' + val);
+        }
+      }
+
+      // 3. BUN & Ureum (Konversi BUN = Ureum / 2.14)
+      const bunMatch = text.match(/\bbun\b\s*[:=\-]?\s*(\d{1,3}(?:[.,]\d+)?)/i);
+      const ureumMatch = text.match(/\b(?:ureum|urea)\b\s*[:=\-]?\s*(\d{1,3}(?:[.,]\d+)?)/i);
+      if (bunMatch) {
+        const val = parseVal(bunMatch[1]);
+        if (val !== null) {
+          document.getElementById('in_bun').value = val;
+          extractedItems.push('BUN: ' + val);
+        }
+      } else if (ureumMatch) {
+        const ureumVal = parseVal(ureumMatch[1]);
+        if (ureumVal !== null) {
+          const estBun = parseFloat((ureumVal / 2.14).toFixed(1));
+          document.getElementById('in_bun').value = estBun;
+          extractedItems.push('BUN (dari Ureum ' + ureumVal + '): ' + estBun);
+          ureumNote = 'ℹ️ Terdeteksi Ureum ' + ureumVal + ' mg/dL → dikonversi otomatis menjadi BUN ≈ ' + estBun + ' mg/dL (Ureum ÷ 2,14).';
+        }
+      }
+
+      // 4. Serum Kreatinin (SK)
+      const skMatch = text.match(/(?:\bsk\b|serum\s*kreatinin|kreatinin|creatinine|creat)\s*[:=\-]?\s*(\d{1,2}(?:[.,]\d+)?)/i);
+      if (skMatch) {
+        const val = parseVal(skMatch[1]);
+        if (val !== null && val < 40) {
+          document.getElementById('in_sk').value = val;
+          extractedItems.push('SK: ' + val);
+        }
+      }
+
+      // 5. Hemoglobin (Hb)
+      const hbMatch = text.match(/(?:\bhb\b|hemoglobin|haemoglobin)\s*[:=\-]?\s*(\d{1,2}(?:[.,]\d+)?)/i);
+      if (hbMatch) {
+        const val = parseVal(hbMatch[1]);
+        if (val !== null && val >= 2 && val <= 25) {
+          document.getElementById('in_hb').value = val;
+          extractedItems.push('Hb: ' + val);
+        }
+      }
+
+      // 6. Kalium (K)
+      const kMatch = text.match(/(?:\bkalium\b|\bpotassium\b|\bk\b)\s*[:=\-]?\s*(\d{1,2}(?:[.,]\d+)?)/i);
+      if (kMatch) {
+        const val = parseVal(kMatch[1]);
+        if (val !== null && val >= 1 && val <= 12) {
+          document.getElementById('in_k').value = val;
+          extractedItems.push('Kalium: ' + val);
+        }
+      }
+
+      // 7. Natrium (Na)
+      const naMatch = text.match(/(?:\bnatrium\b|\bsodium\b|\bna\b)\s*[:=\-]?\s*(\d{2,3}(?:[.,]\d+)?)/i);
+      if (naMatch) {
+        const val = parseVal(naMatch[1]);
+        if (val !== null && val >= 90 && val <= 190) {
+          document.getElementById('in_na').value = val;
+          extractedItems.push('Natrium: ' + val);
+        }
+      }
+
+      // 8. Kalsium (Ca)
+      const caMatch = text.match(/(?:\bkalsium\b|\bcalcium\b|\bca\b)\s*[:=\-]?\s*(\d{1,2}(?:[.,]\d+)?)/i);
+      if (caMatch) {
+        const val = parseVal(caMatch[1]);
+        if (val !== null && val >= 3 && val <= 18) {
+          document.getElementById('in_ca').value = val;
+          extractedItems.push('Kalsium: ' + val);
+        }
+      }
+      if (/hipokalsemia|hipoca|ca\s*(?:turun|rendah)/i.test(lower)) {
+        document.getElementById('cond_hipoca').checked = true;
+        extractedItems.push('HipoCa (+)');
+      }
+
+      // 9. SGOT / SGPT (>40)
+      const sgotMatch = text.match(/(?:sgot|ast)\s*[:=\-]?\s*(\d{1,4}(?:[.,]\d+)?)/i);
+      const sgptMatch = text.match(/(?:sgpt|alt)\s*[:=\-]?\s*(\d{1,4}(?:[.,]\d+)?)/i);
+      const sgotVal = sgotMatch ? parseVal(sgotMatch[1]) : null;
+      const sgptVal = sgptMatch ? parseVal(sgptMatch[1]) : null;
+      if ((sgotVal !== null && sgotVal > 40) || (sgptVal !== null && sgptVal > 40) || /liver\s*injury|transaminitis|sgot\s*meningkat|sgpt\s*meningkat/i.test(lower)) {
+        document.getElementById('sel_liver').value = 'elevated';
+        extractedItems.push('SGOT/SGPT Meningkat');
+      }
+
+      // 10. TSH
+      const tshMatch = text.match(/\btsh\b\s*[:=\-]?\s*(\d{1,3}(?:[.,]\d+)?)/i);
+      if (tshMatch) {
+        const tshVal = parseVal(tshMatch[1]);
+        if (tshVal !== null) {
+          if (tshVal < 0.4) {
+            document.getElementById('sel_tsh').value = 'low';
+            extractedItems.push('TSH Turun (' + tshVal + ')');
+          } else if (tshVal > 4.5) {
+            document.getElementById('sel_tsh').value = 'high';
+            extractedItems.push('TSH Naik (' + tshVal + ')');
+          }
+        }
+      } else if (/hipertiroid|tsh\s*(?:turun|rendah|low)/i.test(lower)) {
+        document.getElementById('sel_tsh').value = 'low';
+        extractedItems.push('TSH Turun');
+      } else if (/hipotiroid|tsh\s*(?:naik|tinggi|high)/i.test(lower)) {
+        document.getElementById('sel_tsh').value = 'high';
+        extractedItems.push('TSH Naik');
+      }
+
+      // 11. Leukosit Urin (+)
+      if (/leukosit\s*(?:urin|urine|sedimen)?\s*[:=\-]?\s*(?:positif|\+|>\s*5|penuh|banyak)|\bisk\b|infeksi\s*saluran\s*kemih/i.test(lower)) {
+        document.getElementById('sel_leukosit').value = 'pos';
+        extractedItems.push('Leukosit Urin (+)');
+      }
+
+      // 12. Tubex TF / IgM Salmonella (+)
+      if (/(?:tubex|igm\s*salmonella|widal)\s*[:=\-]?\s*(?:positif|\+|\b[4-9]\b|\b10\b)|demam\s*tifoid|typhoid/i.test(lower)) {
+        document.getElementById('sel_salmonella').value = 'pos';
+        extractedItems.push('Tubex/Salmonella (+)');
+      }
+
+      // 13. AGD -> Asidosis Metabolik (pH < 7.35 & HCO3 < 22)
+      const phMatch = text.match(/\bph\b\s*[:=\-]?\s*(7[.,]\d{1,2})/i);
+      const hco3Match = text.match(/\bhco3\b\s*[:=\-]?\s*(\d{1,2}(?:[.,]\d+)?)/i);
+      const phVal = phMatch ? parseVal(phMatch[1]) : null;
+      const hco3Val = hco3Match ? parseVal(hco3Match[1]) : null;
+      if ((phVal !== null && phVal < 7.35 && (hco3Val === null || hco3Val < 22)) || /asidosis\s*metabolik/i.test(lower)) {
+        document.getElementById('cond_asidosis').checked = true;
+        extractedItems.push('Asidosis Metabolik' + (phVal ? ' (pH ' + phVal + ')' : ''));
+      }
+
+      // 14. Status CKD / HD / PCI
+      if (/ckd.*hd.*pci|hd.*plan\s*pci/i.test(lower)) {
+        document.querySelector('input[name="ckd_status"][value="ckd_hd_pci"]').checked = true;
+        extractedItems.push('Status: CKD + HD + PCI');
+      } else if (/ckd.*(?:durante\s*)?hd|hemodialisa|hemodialisis|pro\s*hd/i.test(lower)) {
+        document.querySelector('input[name="ckd_status"][value="ckd_hd"]').checked = true;
+        extractedItems.push('Status: CKD durante HD');
+      } else if (/\bckd\b|gagal\s*ginjal\s*kronik/i.test(lower)) {
+        document.querySelector('input[name="ckd_status"][value="ckd"]').checked = true;
+        extractedItems.push('Status: CKD');
+      }
+
+      // 15. Gejala & Kondisi Klinis
+      const keywordRules = [
+        { id: 'cond_dhf', regex: /\bdhf\b|\bdbd\b|dengue/i, label: 'DHF Gr 2' },
+        { id: 'cond_ganggren', regex: /ganggren|gangren|ulkus\s*diabetik/i, label: 'Ganggren Pedis' },
+        { id: 'cond_selulitis', regex: /selulitis|cellulitis/i, label: 'Selulitis' },
+        { id: 'cond_kesemutan', regex: /kesemutan|polineuropati|neuropati|baal/i, label: 'Polineuropati' },
+        { id: 'cond_diare', regex: /diare|geads|\bgea\b|mencret|bab\s*cair/i, label: 'GEADS / Diare' },
+        { id: 'cond_kolelitiasis', regex: /batu\s*empedu|kolelitiasis|cholelithiasis|sludge/i, label: 'Kolelitiasis / Sludge' },
+        { id: 'cond_vertigo', regex: /vertigo|pusing\s*berputar|berputar[\s-]*putar/i, label: 'Vertigo' },
+        { id: 'cond_hematuria', regex: /hematuria|kencing\s*merah|urin\s*merah/i, label: 'Hematuria' },
+        { id: 'cond_ileus_obstruksi', regex: /ileus\s*obstruk/i, label: 'Ileus Obstruksi' },
+        { id: 'cond_ileus_paralitik', regex: /ileus\s*paralitik/i, label: 'Ileus Paralitik' }
+      ];
+
+      keywordRules.forEach(rule => {
+        if (rule.regex.test(lower)) {
+          document.getElementById(rule.id).checked = true;
+          extractedItems.push(rule.label);
+        }
+      });
+
+      const resultPanel = document.getElementById('extractionResultPanel');
+      const badgesContainer = document.getElementById('extractedBadgesList');
+      const countBadge = document.getElementById('extractedCountBadge');
+      const ureumNoteEl = document.getElementById('ureumConversionNote');
+
+      resultPanel.classList.remove('hidden');
+      document.getElementById('clearMediaBtn').classList.remove('hidden');
+      countBadge.textContent = extractedItems.length + ' parameter';
+
+      if (ureumNote) {
+        ureumNoteEl.textContent = ureumNote;
+        ureumNoteEl.classList.remove('hidden');
+      } else {
+        ureumNoteEl.classList.add('hidden');
+      }
+
+      if (extractedItems.length > 0) {
+        badgesContainer.innerHTML = extractedItems.map(item =>
+          '<span class="pill pill-success">✓ ' + escapeHtml(item) + '</span>'
+        ).join('');
+        isManuallyEdited = false;
+        document.getElementById('editedIndicator').classList.add('hidden');
+        evaluateAll();
+        showToast('Berhasil mengisi otomatis ' + extractedItems.length + ' parameter!');
+      } else {
+        badgesContainer.innerHTML = '<span style="font-size:0.75rem;color:var(--amber-700);">Tidak ditemukan pola angka lab standar. Pastikan format teks memuat label (mis. TD 180/100, GDA 250, Hb 8.5, K 6.0).</span>';
+        showToast('Tidak ada parameter otomatis terdeteksi dari teks.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =====================================================================
+    // ENGINE EVALUASI KRITERIA DIAGNOSIS & TERAPI IPD
+    // =====================================================================
+    function setBadge(elId, text, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!text) {
+        el.innerHTML = '';
+        return;
+      }
+      const cls = type === 'danger' ? 'pill-danger'
+        : type === 'warning' ? 'pill-warning'
+        : type === 'info' ? 'pill-info'
+        : 'pill-success';
+      el.innerHTML = '<span class="pill ' + cls + '">' + escapeHtml(text) + '</span>';
+    }
+
+    function getNum(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const val = el.value;
+      if (val === '' || val === null || isNaN(parseFloat(val))) return null;
+      return parseFloat(val);
+    }
+
+    function evaluateAll() {
+      const ts = getNum('in_ts');
+      const td = getNum('in_td');
+      const htEmergencyChecked = document.getElementById('chk_ht_emergency').checked;
+
+      const gda = getNum('in_gda');
+      const bun = getNum('in_bun');
+      const sk = getNum('in_sk');
+      const hb = getNum('in_hb');
+      const k = getNum('in_k');
+      const na = getNum('in_na');
+      const strictHyperNa = document.getElementById('chk_strict_hyperna').checked;
+      const ca = getNum('in_ca');
+      const liver = document.getElementById('sel_liver').value;
+      const tsh = document.getElementById('sel_tsh').value;
+      const leukosit = document.getElementById('sel_leukosit').value;
+      const salmonella = document.getElementById('sel_salmonella').value;
+      const skUnder2Rule = document.getElementById('chk_sk_under2_rule').checked;
+
+      const ckdRadio = document.querySelector('input[name="ckd_status"]:checked');
+      const ckdStatus = ckdRadio ? ckdRadio.value : 'none';
+
+      const condAsidosis = document.getElementById('cond_asidosis').checked;
+      const condDhf = document.getElementById('cond_dhf').checked;
+      const condGanggren = document.getElementById('cond_ganggren').checked;
+      const condSelulitis = document.getElementById('cond_selulitis').checked;
+      const condKesemutan = document.getElementById('cond_kesemutan').checked;
+      const condDiare = document.getElementById('cond_diare').checked;
+      const condKolelitiasis = document.getElementById('cond_kolelitiasis').checked;
+      const condVertigo = document.getElementById('cond_vertigo').checked;
+      const condHematuria = document.getElementById('cond_hematuria').checked;
+      const condIleusObstruksi = document.getElementById('cond_ileus_obstruksi').checked;
+      const condIleusParalitik = document.getElementById('cond_ileus_paralitik').checked;
+      const condHipoCa = document.getElementById('cond_hipoca').checked;
+
+      const manDm = document.getElementById('man_dm').checked;
+      const manCkd5 = document.getElementById('man_ckd5').checked;
+      const manAki = document.getElementById('man_aki').checked;
+      const manHt2 = document.getElementById('man_ht2').checked;
+      const manAnemia = document.getElementById('man_anemia').checked;
+      const manHiperK = document.getElementById('man_hiperk').checked;
+      const manHipoNa = document.getElementById('man_hipona').checked;
+      const manHipoK = document.getElementById('man_hipok').checked;
+      const manHiperNa = document.getElementById('man_hiperna').checked;
+
+      const activeConds = [
+        condAsidosis, condDhf, condGanggren, condSelulitis, condKesemutan,
+        condDiare, condKolelitiasis, condVertigo, condHematuria,
+        condIleusObstruksi, condIleusParalitik, condHipoCa
+      ].filter(Boolean).length;
+      document.getElementById('activeConditionCount').textContent = activeConds + ' dipilih';
+
+      const dxList = [];
+      const pdxSet = new Set();
+      const ptxList = [];
+      const triggeredRules = [];
+
+      const addPdx = (items) => items.forEach(item => pdxSet.add(item));
+      const addPtx = (item) => {
+        if (!ptxList.includes(item)) ptxList.push(item);
+      };
+
+      // Reset badges
+      setBadge('badge-gda', '');
+      setBadge('badge-renal', '');
+      setBadge('badge-hb', '');
+      setBadge('badge-k', '');
+      setBadge('badge-na', '');
+      setBadge('badge-ca', '');
+      setBadge('badge-liver', '');
+      setBadge('badge-tsh', '');
+      setBadge('badge-isk', '');
+      setBadge('badge-tifoid', '');
+      document.getElementById('badge-bp').innerHTML = '';
+
+      // 1. DIABETES MELLITUS
+      const isDM = (gda !== null && gda > 200) || manDm;
+      if (isDM) {
+        const reason = (gda !== null && gda > 200) ? 'GDA ' + gda + ' mg/dL (> 200)' : 'Dipilih manual';
+        setBadge('badge-gda', 'DM (>200)', 'danger');
+        dxList.push('Diabetes Mellitus');
+        addPdx(['GDA serial', 'GDP / GD2PP', 'HbA1c', 'Urinalisis']);
+        addPtx('Apidra 3x6 ui sc');
+        addPtx('Lantus 0-0-14 ui sc');
+        triggeredRules.push({ title: 'Diabetes Mellitus', reason, summary: 'Apidra 3x6 ui sc, Lantus 0-0-14 ui sc' });
+      }
+
+      // 2 & 3. GINJAL (CKD STAGE 5 & AKI)
+      let bunSkRatio = null;
+      if (bun !== null && sk !== null && sk > 0) {
+        bunSkRatio = bun / sk;
+        document.getElementById('badge-bun-sk').textContent = 'Rasio: ' + bunSkRatio.toFixed(1);
+      } else {
+        document.getElementById('badge-bun-sk').textContent = 'Rasio: -';
+      }
+
+      const isCkdSelected = ckdStatus !== 'none';
+      const isCkd5ByLab = (bunSkRatio !== null && bunSkRatio < 20) || (sk !== null && sk > 2) || (skUnder2Rule && sk !== null && sk < 2);
+      const isCkd5 = isCkd5ByLab || isCkdSelected || manCkd5;
+      const isAki = (bunSkRatio !== null && bunSkRatio > 20 && !isCkdSelected) || manAki;
+
+      if (isCkd5) {
+        const reasons = [];
+        if (bunSkRatio !== null && bunSkRatio < 20) reasons.push('BUN:SK = ' + bunSkRatio.toFixed(1) + ' (< 20)');
+        if (sk !== null && sk > 2) reasons.push('SK = ' + sk + ' (> 2)');
+        if (skUnder2Rule && sk !== null && sk < 2) reasons.push('SK = ' + sk + ' (< 2)');
+        if (isCkdSelected) reasons.push('Status: ' + ckdStatus.toUpperCase());
+        if (manCkd5) reasons.push('Dipilih manual');
+
+        setBadge('badge-renal', 'CKD St 5', 'danger');
+        dxList.push('CKD Stage 5');
+        addPdx(['DL', 'BUN', 'SK', 'Elektrolit & BGA', 'USG Abdomen/Ginjal', 'Urinalisis']);
+        addPtx('IV: Lasix 3x1 iv');
+        addPtx('PO: Nocid 3x1');
+        addPtx('PO: NAC 3x1');
+        addPtx('PO: Nabic 3x1');
+        triggeredRules.push({ title: 'CKD Stage 5', reason: reasons.join(', '), summary: 'Lasix 3x1 iv, Nocid 3x1, NAC 3x1, Nabic 3x1' });
+      } else if (isAki) {
+        const reason = (bunSkRatio !== null && bunSkRatio > 20) ? 'BUN:SK = ' + bunSkRatio.toFixed(1) + ' (> 20)' : 'Dipilih manual';
+        setBadge('badge-renal', 'AKI (>20)', 'warning');
+        dxList.push('Insufisiensi Renal / AKI');
+        addPdx(['BUN serial', 'SK serial', 'Elektrolit', 'Urinalisis', 'Monitoring balance cairan']);
+        addPtx('PO: Nocid 3x1');
+        addPtx('PO: NAC 3x1');
+        addPtx('PO: Nabic 3x1');
+        triggeredRules.push({ title: 'Insufisiensi Renal / AKI', reason, summary: 'Nocid 3x1, NAC 3x1, Nabic 3x1' });
+      }
+
+      // 4 & 5. HIPERTENSI STAGE 2 & HIPERTENSI EMERGENCY
+      const bpBadges = [];
+      const isHtEmergency = htEmergencyChecked && (ts !== null ? ts >= 100 : true);
+      const isHtStage2 = ((ts !== null && ts >= 160) || manHt2) && !isHtEmergency;
+
+      if (isHtEmergency) {
+        bpBadges.push('<span class="pill pill-danger">HT Emergency</span>');
+        dxList.push('Hipertensi Emergency' + (ts !== null ? ' (TD ' + ts + '/' + (td || '-') + ' mmHg)' : ''));
+        addPdx(['EKG 12 lead', 'Foto Thorax', 'CT Scan Kepala (bila defisit neurologis)', 'Enzim jantung', 'BUN & SK']);
+
+        if (ts !== null && ts > 220) {
+          addPtx('Pump Nicardipine 0,5 mcg/kgbb/mnt (titrasi max 1,5 mcg/kgbb/mnt karena TS > 220)');
+          addPtx('NTG pump 20 mikro/menit (TS > 220)');
+        } else {
+          addPtx('Pump Nicardipine 0,5 mcg/kgbb/mnt (Max 1,5 mcg/kgbb/mnt bila TS > 220)');
+        }
+
+        let cedocardActive = '';
+        if (ts !== null) {
+          if (ts > 200) cedocardActive = '3 mg/jam (TS > 200)';
+          else if (ts >= 170 && ts <= 199) cedocardActive = '2 mg/jam (TS 170 - 199)';
+          else if (ts >= 140 && ts <= 169) cedocardActive = '1 mg/jam (TS 140 - 169)';
+          else cedocardActive = 'Standby (TS < 140)';
+          addPtx('Cedocard pump: ' + cedocardActive + ' [Protokol: 3 mg/jam bila TS > 200; 2 mg/jam bila 170-199; 1 mg/jam bila 140-169; standby bila < 140]');
+        } else {
+          addPtx('Cedocard pump: 3 mg/jam (TS > 200) | 2 mg/jam (TS 170-199) | 1 mg/jam (TS 140-169) | Standby (TS < 140)');
+        }
+
+        triggeredRules.push({
+          title: 'Hipertensi Emergency',
+          reason: ts !== null ? 'TS ' + ts + ' mmHg (>= 100)' : 'Aktif',
+          summary: 'Nicardipine pump' + (ts > 220 ? ' + NTG pump' : '') + ' + Cedocard ' + (cedocardActive || 'sesuai TS')
+        });
+      } else if (isHtStage2) {
+        bpBadges.push('<span class="pill pill-warning">HT Stage 2</span>');
+        dxList.push('Hipertensi Stage 2' + (ts !== null ? ' (TD ' + ts + '/' + (td || '-') + ' mmHg)' : ''));
+        addPdx(['EKG 12 lead', 'Foto Thorax', 'Profil lipid', 'Fungsi ginjal', 'Urinalisis']);
+        addPtx('PO: Candesartan 16 mg 1x1 pagi');
+        addPtx('PO: Amlodipine 10 mg 1x1 malam');
+        triggeredRules.push({
+          title: 'Hipertensi Stage 2',
+          reason: ts !== null ? 'TS ' + ts + ' mmHg (>= 160)' : 'Dipilih manual',
+          summary: 'Candesartan 16 mg 1x1 pagi, Amlodipine 10 mg 1x1 malam'
+        });
+      }
+      document.getElementById('badge-bp').innerHTML = bpBadges.join('');
+
+      // 6. ANEMIA
+      const targetHb = (ckdStatus === 'ckd' || ckdStatus === 'ckd_hd') ? 9 : 10;
+      const isAnemia = (hb !== null && hb <= targetHb) || manAnemia;
+      if (isAnemia) {
+        setBadge('badge-hb', 'Anemia (<= ' + targetHb + ')', 'danger');
+        let subLabel = 'Bukan CKD';
+        let transfusiOrder = 'Transfusi PRC 1 kolf/hr s/d Hb > 10, premed Diphenhydramin 1 amp';
+
+        if (ckdStatus === 'ckd') {
+          subLabel = 'CKD';
+          transfusiOrder = 'Transfusi PRC 1 kolf/hr s/d Hb > 9, premed Diphenhydramin 1 amp';
+        } else if (ckdStatus === 'ckd_hd') {
+          subLabel = 'CKD durante HD';
+          transfusiOrder = 'Transfusi PRC 1 kolf/hr s/d Hb > 9, premed Diphenhydramin 1 amp';
+        } else if (ckdStatus === 'ckd_hd_pci') {
+          subLabel = 'CKD durante HD & plan PCI';
+          transfusiOrder = 'Transfusi PRC 1 kolf/hr s/d Hb > 10, premed Diphenhydramin 1 amp';
+        }
+
+        dxList.push('Anemia (' + subLabel + ')' + (hb !== null ? ' [Hb ' + hb + ' g/dL]' : ''));
+        addPdx(['DL', 'Morfologi darah tepi', 'SI / TIBC / Ferritin', 'Retikulosit']);
+        addPtx(transfusiOrder);
+        triggeredRules.push({
+          title: 'Anemia (' + subLabel + ')',
+          reason: hb !== null ? 'Hb ' + hb + ' g/dL' : 'Dipilih manual',
+          summary: transfusiOrder
+        });
+      }
+
+      // 7 & 9. KALIUM
+      const isHiperK = (k !== null && k > 5.5) || manHiperK;
+      const isHipoK = (k !== null && k < 3) || manHipoK;
+
+      if (isHiperK) {
+        setBadge('badge-k', 'HiperK (>5,5)', 'danger');
+        dxList.push('Hiperkalemia' + (k !== null ? ' (K ' + k + ')' : ''));
+        addPdx(['EKG 12 lead', 'Elektrolit serial']);
+        addPtx('Ca gluconas 3x1');
+        addPtx('D40 + 2 unit Apidra diulang 3x selang 1 jam');
+        triggeredRules.push({
+          title: 'Hiperkalemia',
+          reason: k !== null ? 'K = ' + k + ' (> 5,5)' : 'Dipilih manual',
+          summary: 'Ca gluconas 3x1, D40 + 2 unit Apidra diulang 3x selang 1 jam'
+        });
+      } else if (isHipoK) {
+        setBadge('badge-k', 'HipoK (<3)', 'warning');
+        dxList.push('Hipokalemia' + (k !== null ? ' (K ' + k + ')' : ''));
+        addPdx(['EKG 12 lead', 'Elektrolit serial']);
+        addPtx('KCL 25 mEq dalam PZ 500 cc 14 tpm');
+        addPtx('KSR 3x1 po');
+        triggeredRules.push({
+          title: 'Hipokalemia',
+          reason: k !== null ? 'K = ' + k + ' (< 3)' : 'Dipilih manual',
+          summary: 'KCL 25 mEq dlm PZ 500 cc 14 tpm, KSR 3x1 po'
+        });
+      }
+
+      // 8 & 11. NATRIUM
+      const isHipoNa = (na !== null && na < 130) || manHipoNa;
+      const hyperNaThreshold = strictHyperNa ? 130 : 145;
+      const isHiperNa = (na !== null && na > hyperNaThreshold) || manHiperNa;
+
+      if (isHipoNa) {
+        setBadge('badge-na', 'HipoNa (<130)', 'warning');
+        dxList.push('Hiponatremia' + (na !== null ? ' (Na ' + na + ')' : ''));
+        addPdx(['Elektrolit serial', 'Osmolaritas serum & urin']);
+        addPtx('NaCl 3% 7 tpm dicabang PZ 0,9% 7 tpm');
+        triggeredRules.push({
+          title: 'Hiponatremia',
+          reason: na !== null ? 'Na = ' + na + ' (< 130)' : 'Dipilih manual',
+          summary: 'NaCl 3% 7 tpm dicabang PZ 0,9% 7 tpm'
+        });
+      } else if (isHiperNa) {
+        setBadge('badge-na', 'HiperNa (>' + hyperNaThreshold + ')', 'danger');
+        dxList.push('Hipernatremia' + (na !== null ? ' (Na ' + na + ')' : ''));
+        addPdx(['Elektrolit serial', 'Monitoring balance cairan']);
+        addPtx('D5 1/2 salin 14 tpm');
+        triggeredRules.push({
+          title: 'Hipernatremia',
+          reason: na !== null ? 'Na = ' + na + ' (> ' + hyperNaThreshold + ')' : 'Dipilih manual',
+          summary: 'D5 1/2 salin 14 tpm'
+        });
+      }
+
+      // 10. HIPOKALSEMIA
+      const isHipoCa = (ca !== null && ca < 8.5) || condHipoCa;
+      if (isHipoCa) {
+        setBadge('badge-ca', 'HipoCa', 'warning');
+        dxList.push('Hipokalsemia' + (ca !== null ? ' (Ca ' + ca + ')' : ''));
+        addPdx(['Kalsium total / ion', 'Albumin', 'EKG']);
+        addPtx('Ca gluconas 2x1 drip dalam PZ 100');
+        triggeredRules.push({
+          title: 'Hipokalsemia',
+          reason: ca !== null ? 'Ca = ' + ca : 'Checklist klinis',
+          summary: 'Ca gluconas 2x1 drip dalam PZ 100'
+        });
+      }
+
+      // 12. ASIDOSIS METABOLIK
+      if (condAsidosis) {
+        dxList.push('Asidosis Metabolik');
+        addPdx(['BGA (Analisa Gas Darah) serial', 'Elektrolit & Anion gap', 'Laktat']);
+        addPtx('Koreksi Asidosis metabolik: Nabic 50 mEq dalam 250 cc PZ / 8 jam, diulang dengan dosis yang sama / 16 jam');
+        triggeredRules.push({
+          title: 'Asidosis Metabolik',
+          reason: 'Kriteria asidosis metabolik terpenuhi',
+          summary: 'Nabic 50 mEq dlm 250 cc PZ / 8 jam, diulang dosis sama / 16 jam'
+        });
+      }
+
+      // 13. OBS FEBRIS EC DHF GR 2
+      if (condDhf) {
+        dxList.push('Obs Febris ec DHF Grade 2');
+        addPdx(['DL serial / 12-24 jam', 'NS1 / IgG-IgM Dengue', 'Foto Thorax RLD (bila perlu)']);
+        addPtx('Infus Asering : Sanbe Haes 3:1');
+        triggeredRules.push({
+          title: 'Obs Febris ec DHF Grade 2',
+          reason: 'Checklist klinis DHF gr 2',
+          summary: 'Infus Asering : Sanbe Haes 3:1'
+        });
+      }
+
+      // 14. LIVER INJURY
+      if (liver === 'elevated') {
+        setBadge('badge-liver', 'Meningkat', 'warning');
+        dxList.push('Liver Injury');
+        addPdx(['SGOT & SGPT serial', 'Bilirubin total/direk/indirek', 'Albumin', 'HBsAg & Anti-HCV', 'USG Abdomen']);
+        addPtx('SNMC 1x1');
+        triggeredRules.push({
+          title: 'Liver Injury',
+          reason: 'Peningkatan SGOT / SGPT',
+          summary: 'SNMC 1x1'
+        });
+      }
+
+      // 15 & 28. GANGGREN PEDIS
+      if (condGanggren) {
+        if (isDM) {
+          const dmIdx = dxList.indexOf('Diabetes Mellitus');
+          if (dmIdx !== -1) dxList[dmIdx] = 'Diabetes Mellitus + Ganggren Pedis';
+          else dxList.push('DM + Ganggren Pedis');
+
+          addPdx(['Kultur pus & tes sensitivitas', 'Foto Pedis AP/Oblique', 'USG Doppler vaskular ekstremitas bawah']);
+          addPtx('Ceftriaxon 2x1');
+          addPtx('Metronidazole 3x1');
+          triggeredRules.push({
+            title: 'DM + Ganggren Pedis',
+            reason: 'Kriteria DM terpenuhi + Ganggren pedis',
+            summary: 'Ceftriaxon 2x1, Metronidazole 3x1'
+          });
+        } else {
+          dxList.push('Ganggren Pedis');
+          addPdx(['Foto Pedis AP/Oblique', 'Kultur pus & tes sensitivitas', 'DL & GDA', 'Konsul Bedah']);
+          addPtx('Metronidazole 3x500 mg iv');
+          addPtx('Ceftriaxon 2x1');
+          triggeredRules.push({
+            title: 'Ganggren Pedis',
+            reason: 'Ganggren pedis (tanpa DM)',
+            summary: 'Metronidazole 3x500 mg iv, Ceftriaxon 2x1'
+          });
+        }
+      }
+
+      // 27. SELULITIS
+      if (condSelulitis) {
+        dxList.push('Selulitis');
+        addPdx(['DL & GDA', 'Kultur pus (bila ada)', 'USG Doppler (singkirkan DVT)']);
+        addPtx('Metronidazole 3x500 mg iv');
+        addPtx('Ceftriaxon 2x1');
+        triggeredRules.push({
+          title: 'Selulitis',
+          reason: 'Checklist klinis Selulitis',
+          summary: 'Metronidazole 3x500 mg iv, Ceftriaxon 2x1'
+        });
+      }
+
+      // 16. POLINEUROPATI
+      if (condKesemutan) {
+        dxList.push('Polineuropati');
+        addPdx(['GDA / HbA1c', 'Pemeriksaan neurologis & tes monofilamen']);
+        addPtx('Pregabalin 2x75 mg');
+        triggeredRules.push({
+          title: 'Polineuropati',
+          reason: 'Gejala kesemutan',
+          summary: 'Pregabalin 2x75 mg'
+        });
+      }
+
+      // 17. DEMAM TIFOID
+      if (salmonella === 'pos') {
+        setBadge('badge-tifoid', 'Positif', 'danger');
+        dxList.push('Demam Tifoid');
+        addPdx(['DL', 'Tubex TF / IgM Salmonella', 'Kultur darah (bila perlu)']);
+        addPtx('Ceftriaxon 2x1');
+        triggeredRules.push({
+          title: 'Demam Tifoid',
+          reason: 'Tubex TF / IgM Salmonella positif',
+          summary: 'Ceftriaxon 2x1'
+        });
+      }
+
+      // 18. GEADS
+      if (condDiare) {
+        dxList.push('GEADS');
+        addPdx(['Feses lengkap', 'Elektrolit', 'Fungsi ginjal']);
+        addPtx('Interlac 1x1 malam');
+        addPtx('Domperidone 3x1');
+        addPtx('Pularex 3x2 tablet, dapat diulang 1 tablet tiap diare');
+        triggeredRules.push({
+          title: 'GEADS',
+          reason: 'Gejala diare',
+          summary: 'Interlac 1x1 malam, Domperidone 3x1, Pularex 3x2 tab'
+        });
+      }
+
+      // 19. BATU EMPEDU / KOLELITIASIS
+      if (condKolelitiasis) {
+        dxList.push('Kolelitiasis / Batu Empedu');
+        addPdx(['USG Abdomen', 'Bilirubin total/direk', 'ALP & Gamma-GT', 'SGOT / SGPT']);
+        addPtx('UDCA 3x1');
+        triggeredRules.push({
+          title: 'Batu Empedu / Kolelitiasis',
+          reason: 'Ditemukan batu / sludge empedu',
+          summary: 'UDCA 3x1'
+        });
+      }
+
+      // 20. ISK
+      if (leukosit === 'pos') {
+        setBadge('badge-isk', 'ISK (+)', 'warning');
+        dxList.push('Infeksi Saluran Kemih (ISK)');
+        addPdx(['Urinalisis lengkap', 'Kultur urin & tes sensitivitas']);
+        addPtx('Urotractin 3x1');
+        triggeredRules.push({
+          title: 'ISK',
+          reason: 'Leukosit urin positif',
+          summary: 'Urotractin 3x1'
+        });
+      }
+
+      // 21. VERTIGO
+      if (condVertigo) {
+        dxList.push('Vertigo');
+        addPdx(['Pemeriksaan neurologis & keseimbangan', 'CT Scan Kepala (bila curiga sentral)']);
+        addPtx('Flunarizine 3x1');
+        addPtx('Betahistine 3x6 mg');
+        triggeredRules.push({
+          title: 'Vertigo',
+          reason: 'Pusing berputar-putar dirasakan',
+          summary: 'Flunarizine 3x1, Betahistine 3x6 mg'
+        });
+      }
+
+      // 22 & 23. TIROID
+      if (tsh === 'low') {
+        setBadge('badge-tsh', 'TSH Turun', 'warning');
+        dxList.push('Hipertiroid');
+        addPdx(['TSH, FT4, FT3', 'EKG', 'USG Tiroid']);
+        addPtx('PTU 3x100 mg');
+        addPtx('Propranolol 3x10');
+        triggeredRules.push({
+          title: 'Hipertiroid',
+          reason: 'Kadar TSH turun',
+          summary: 'PTU 3x100 mg, Propranolol 3x10'
+        });
+      } else if (tsh === 'high') {
+        setBadge('badge-tsh', 'TSH Naik', 'info');
+        dxList.push('Hipotiroid');
+        addPdx(['TSH & FT4', 'Profil lipid', 'EKG']);
+        addPtx('Euthyrox 3x10');
+        triggeredRules.push({
+          title: 'Hipotiroid',
+          reason: 'Kadar TSH naik',
+          summary: 'Euthyrox 3x10'
+        });
+      }
+
+      // 24. HEMATURIA
+      if (condHematuria) {
+        dxList.push('Hematuria');
+        addPdx(['Urinalisis lengkap & DL', 'Faal hemostasis (PT/APTT)', 'USG Ginjal & Buli']);
+        addPtx('Vitamin K 3x1');
+        addPtx('Asam traneksamat 3x1');
+        addPtx('Adona 2x1 drip dalam PZ 100 cc');
+        triggeredRules.push({
+          title: 'Hematuria',
+          reason: 'Keluhan kencing merah',
+          summary: 'Vitamin K 3x1, Asam traneksamat 3x1, Adona 2x1 drip dlm PZ 100 cc'
+        });
+      }
+
+      // 25 & 26. ILEUS OBSTRUKSI & ILEUS PARALITIK
+      if (condIleusObstruksi) {
+        dxList.push('Ileus Obstruksi');
+        addPdx(['Foto Polos Abdomen 3 posisi', 'Elektrolit & DL', 'BUN / SK', 'Konsul Bedah']);
+        addPtx('Furamin 1x1');
+        addPtx('Primperan 3x1');
+        triggeredRules.push({
+          title: 'Ileus Obstruksi',
+          reason: 'Checklist Ileus obstruksi',
+          summary: 'Furamin 1x1, Primperan 3x1'
+        });
+      }
+
+      if (condIleusParalitik) {
+        dxList.push('Ileus Paralitik');
+        addPdx(['Foto Polos Abdomen 3 posisi', 'Elektrolit (terutama Kalium)', 'DL']);
+        addPtx('Furamin 1x1');
+        addPtx('Primperan 3x1');
+        triggeredRules.push({
+          title: 'Ileus Paralitik',
+          reason: 'Checklist Ileus paralitik',
+          summary: 'Furamin 1x1, Primperan 3x1'
+        });
+      }
+
+      // TERAPI DASAR STANDAR IPD
+      const finalPtx = [];
+      const includeBase = document.getElementById('chk_base_therapy').checked;
+      const hasSpecialFluid = condDhf || isHipoNa || isHiperNa;
+
+      const noticeEl = document.getElementById('infusOverrideNotice');
+      if (hasSpecialFluid && includeBase && document.getElementById('base_infus').checked) {
+        noticeEl.classList.remove('hidden');
+      } else {
+        noticeEl.classList.add('hidden');
+      }
+
+      if (includeBase) {
+        if (document.getElementById('base_infus').checked && !hasSpecialFluid) {
+          finalPtx.push('Infus PZ 14 tpm');
+        }
+        if (document.getElementById('base_omeprazole').checked) {
+          finalPtx.push('Omeprazole 2x1');
+        }
+        if (document.getElementById('base_ondansetron').checked) {
+          finalPtx.push('Ondansetron 3x1');
+        }
+        if (document.getElementById('base_santagesik').checked) {
+          finalPtx.push('Santagesik 3x1');
+        }
+      }
+
+      ptxList.forEach(item => {
+        if (!finalPtx.includes(item)) finalPtx.push(item);
+      });
+
+      // Tambahan Manual dari User
+      manualAdditions.forEach(entry => {
+        if (entry.section === 'dx' && !dxList.includes(entry.text)) {
+          dxList.push(entry.text);
+        } else if (entry.section === 'pdx') {
+          pdxSet.add(entry.text);
+        } else if (entry.section === 'ptx' && !finalPtx.includes(entry.text)) {
+          finalPtx.push(entry.text);
+        }
+      });
+
+      // Pecah PDx menjadi poin-poin ke bawah agar rapi saat di-paste ke WhatsApp
+      const expandedPdxList = [];
+      Array.from(pdxSet).forEach(item => {
+        const subItems = item.split(',').map(s => s.trim()).filter(Boolean);
+        subItems.forEach(sub => {
+          if (!expandedPdxList.includes(sub)) expandedPdxList.push(sub);
+        });
+      });
+
+      if (expandedPdxList.length === 0) {
+        ['DL', 'Elektrolit', 'BUN / SK', 'GDA'].forEach(d => expandedPdxList.push(d));
+      }
+
+      const dxOutput = dxList.length > 0
+        ? dxList.map(d => '- ' + d).join('\n')
+        : '- (Belum ada kriteria diagnosis spesifik terpenuhi / observasi)';
+
+      const pdxOutput = expandedPdxList.map(p => '- ' + p).join('\n');
+
+      const ptxOutput = finalPtx.length > 0
+        ? finalPtx.map(t => '- ' + t).join('\n')
+        : '- (Belum ada terapi dipilih)';
+
+      currentGeneratedText =
+        'Dibidang IPD kami dapatkan pasien dengan :\n' +
+        'Dx :\n' +
+        dxOutput + '\n\n' +
+        'PDx :\n' +
+        pdxOutput + '\n\n' +
+        'PTx :\n' +
+        ptxOutput;
+
+      document.getElementById('dxSummaryCount').textContent = dxList.length;
+      if (!isManuallyEdited) {
+        document.getElementById('formattedOutput').textContent = currentGeneratedText;
+        document.getElementById('editableOutput').value = currentGeneratedText;
+      }
+
+      renderTriggeredRules(triggeredRules);
+    }
+
+    function renderTriggeredRules(rules) {
+      const container = document.getElementById('triggeredRulesList');
+      const countBadge = document.getElementById('ruleCountBadge');
+      countBadge.textContent = rules.length + ' aturan';
+
+      if (rules.length === 0) {
+        container.innerHTML = '<p style="margin:0;font-size:0.75rem;color:var(--slate-400);font-style:italic;">Belum ada kriteria khusus yang terpenuhi. Silakan isi data lab/klinis di panel kiri.</p>';
+        return;
+      }
+
+      container.innerHTML = rules.map(r =>
+        '<div class="rule-item">' +
+          '<div class="rule-top">' +
+            '<span>✓ ' + escapeHtml(r.title) + '</span>' +
+            '<span style="color:var(--slate-500);font-weight:600;font-size:0.68rem;">' + escapeHtml(r.reason) + '</span>' +
+          '</div>' +
+          '<div class="rule-sub">' + escapeHtml(r.summary) + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    // =====================================================================
+    // OUTPUT TABS, MANUAL ITEMS & CLIPBOARD (WHATSAPP & PLAIN TEXT)
+    // =====================================================================
+    function switchOutputMode(mode) {
+      const previewContainer = document.getElementById('previewContainer');
+      const editContainer = document.getElementById('editContainer');
+      const tabPreview = document.getElementById('tabPreview');
+      const tabEdit = document.getElementById('tabEdit');
+
+      if (mode === 'preview') {
+        previewContainer.classList.remove('hidden');
+        editContainer.classList.add('hidden');
+        tabPreview.classList.add('active');
+        tabEdit.classList.remove('active');
+        document.getElementById('formattedOutput').textContent = document.getElementById('editableOutput').value;
+      } else {
+        previewContainer.classList.add('hidden');
+        editContainer.classList.remove('hidden');
+        tabEdit.classList.add('active');
+        tabPreview.classList.remove('active');
+      }
+    }
+
+    function onManualTextEdit() {
+      isManuallyEdited = true;
+      document.getElementById('editedIndicator').classList.remove('hidden');
+      document.getElementById('formattedOutput').textContent = document.getElementById('editableOutput').value;
+    }
+
+    function syncBackFromAuto() {
+      isManuallyEdited = false;
+      document.getElementById('editedIndicator').classList.add('hidden');
+      evaluateAll();
+      showToast('Output dikembalikan ke generator otomatis');
+    }
+
+    function addManualItem() {
+      const section = document.getElementById('manualTargetSection').value;
+      const input = document.getElementById('manualItemInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      manualAdditions.push({ id: Date.now(), section, text });
+      input.value = '';
+      isManuallyEdited = false;
+      document.getElementById('editedIndicator').classList.add('hidden');
+      renderManualChips();
+      evaluateAll();
+    }
+
+    function removeManualItem(id) {
+      manualAdditions = manualAdditions.filter(item => item.id !== id);
+      renderManualChips();
+      evaluateAll();
+    }
+
+    function renderManualChips() {
+      const container = document.getElementById('manualChips');
+      const labels = { dx: 'Dx', pdx: 'PDx', ptx: 'PTx' };
+      container.innerHTML = manualAdditions.map(item =>
+        '<span class="chip-item">' +
+          '<strong style="color:var(--teal-700);">' + labels[item.section] + ':</strong> ' +
+          escapeHtml(item.text) +
+          '<button type="button" class="chip-remove" onclick="removeManualItem(' + item.id + ')">×</button>' +
+        '</span>'
+      ).join('');
+    }
+
+    function formatForWhatsApp(rawText) {
+      return rawText
+        .split('\n')
+        .map(line => {
+          const trimmed = line.trim();
+          if (/^\*?Dx\s*:\*?$/i.test(trimmed)) return '*Dx :*';
+          if (/^\*?PDx\s*:\*?$/i.test(trimmed)) return '*PDx :*';
+          if (/^\*?PTx\s*:\*?$/i.test(trimmed)) return '*PTx :*';
+          if (/^Dibidang IPD kami dapatkan pasien dengan\s*:?$/i.test(trimmed)) {
+            return '*Dibidang IPD kami dapatkan pasien dengan :*';
+          }
+          return line;
+        })
+        .join('\n');
+    }
+
+    async function copyToClipboardSafe(textToCopy, successMessage) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+          showToast(successMessage);
+          return;
+        }
+      } catch (e) {
+        // Lanjut ke fallback execCommand di bawah jika diblokir iframe
+      }
+
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = textToCopy;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.left = '-9999px';
+      tempTextarea.style.top = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.focus();
+      tempTextarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast(successMessage);
+        } else {
+          showToast('Gagal menyalin otomatis, silakan blok manual pada kotak teks.');
+        }
+      } catch (err) {
+        showToast('Gagal menyalin otomatis, silakan blok manual pada kotak teks.');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    function copyWhatsAppText() {
+      const rawText = document.getElementById('editableOutput').value;
+      const waFormatted = formatForWhatsApp(rawText);
+      copyToClipboardSafe(waFormatted, 'Format WhatsApp (poin-poin ke bawah) berhasil disalin!');
+    }
+
+    function copyOutputText() {
+      const rawText = document.getElementById('editableOutput').value;
+      copyToClipboardSafe(rawText, 'Teks polos (poin-poin ke bawah) berhasil disalin!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // =====================================================================
+    // SEARCH FILTER & RESET
+    // =====================================================================
+    function filterSections(query) {
+      const q = query.toLowerCase().trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', q === '');
+
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        const content = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        card.classList.toggle('hidden', q !== '' && !content.includes(q));
+      });
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchFilter');
+      input.value = '';
+      filterSections('');
+      input.focus();
+    }
+
+    function resetAll(silent) {
+      document.querySelectorAll('input[type="number"], input[type="text"]').forEach(el => {
+        if (el.id !== 'searchFilter') el.value = '';
+      });
+      document.querySelectorAll('select').forEach(el => {
+        if (el.id !== 'manualTargetSection') el.selectedIndex = 0;
+      });
+      document.querySelectorAll('input[type="checkbox"]').forEach(el => {
+        el.checked = ['chk_base_therapy', 'base_infus', 'base_omeprazole', 'base_ondansetron', 'base_santagesik'].includes(el.id);
+      });
+      const defaultCkd = document.querySelector('input[name="ckd_status"][value="none"]');
+      if (defaultCkd) defaultCkd.checked = true;
+
+      manualAdditions = [];
+      isManuallyEdited = false;
+      document.getElementById('editedIndicator').classList.add('hidden');
+      renderManualChips();
+      evaluateAll();
+      if (!silent) showToast('Semua input telah di-reset');
+    }
+
+
+    // =====================================================================
+    // TEMA TERANG/GELAP & PWA
+    // =====================================================================
+    function currentTheme() {
+      const t = document.documentElement.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#131c2e' : '#17305a');
+    }
+    function toggleTheme() {
+      const t = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(t);
+      try { localStorage.setItem('ipd_theme', t); } catch (e) {}
+    }
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('ipd_theme'); } catch (e) {}
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    })();
+
+    let deferredInstall = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
+    window.addEventListener('appinstalled', function () { deferredInstall = null; showToast('Aplikasi berhasil dipasang'); });
+
+    function installApp() {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        deferredInstall.userChoice.finally(function () { deferredInstall = null; });
+        return;
+      }
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        showToast('iPhone: ketuk ikon Bagikan, lalu "Tambah ke Layar Utama"');
+      } else {
+        showToast('Android: buka menu ⋮ browser, lalu "Instal aplikasi" / "Tambahkan ke layar utama"');
+      }
+    }
+
+    (function setupPwa() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 512;
+        const x = c.getContext('2d');
+        x.fillStyle = '#17305a'; x.fillRect(0, 0, 512, 512);
+        x.fillStyle = '#d4b062';
+        x.fillRect(216, 96, 80, 320); x.fillRect(96, 216, 320, 80);
+        const icon = c.toDataURL('image/png');
+        const apple = document.createElement('link');
+        apple.rel = 'apple-touch-icon'; apple.href = icon;
+        document.head.appendChild(apple);
+        const manifest = {
+          name: 'IPD Clinical Decision Support',
+          short_name: 'IPD CDSS',
+          description: 'Generator Dx, PDx & PTx Ilmu Penyakit Dalam',
+          start_url: location.href.split('#')[0],
+          scope: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#f4f6fa',
+          theme_color: '#17305a',
+          lang: 'id',
+          icons: [
+            { src: icon, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: icon, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    // Bootstrap segera tanpa menunggu resource eksternal
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', evaluateAll);
+    } else {
+      evaluateAll();
+    }
+  </script>
+</body>
+</html>
